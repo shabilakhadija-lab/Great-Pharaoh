@@ -162,11 +162,24 @@ Amenra memperhatikan kedua anaknya dari kejauhan. Untuk sesaat, ia bisa melupaka
 
 Amenra tersenyum mendengar pertanyaan putrinya.
 
-**Amenra:** Tidak, Sayang. Seorang Paroh tidak harus selalu marah. Terkadang, seorang pemimpin justru harus lebih banyak mendengarkan daripada berbicara.
+**PILIHAN PEMAIN:**
+
+1. "Tidak, Sayang. Seorang Paroh tidak harus selalu marah. Seorang pemimpin justru harus lebih banyak mendengarkan."  
+   *(Istana +5)*
+
+2. "Ada saatnya seorang pemimpin harus bersikap tegas agar orang lain menghormatinya."  
+   *(Tentara +5)*
+
+3. "Bagaimana kalau kita menghabiskan sore ini bersama? Mari beri makan hewan-hewan di taman."  
+   *(Kepercayaan Satiah +10)*
+
+**Jika memilih 1:**
 
 **Meryt:** Berarti Ayah tidak perlu marah kalau aku melakukan kesalahan?
 
 **Amenra:** Ayah mungkin akan menegurmu, tetapi bukan berarti Ayah tidak menyayangimu.
+
+**Selanjutnya:**
 
 Khaem yang sejak tadi berlatih tiba-tiba menghentikan gerakannya.
 
@@ -183,17 +196,6 @@ Amenra terdiam sejenak. Ia menyadari bahwa persoalan pewaris mulai memengaruhi h
 **Khaem:** Aku hanya ingin Ayah bangga kepadaku.
 
 **Amenra:** Ayah sudah bangga kepadamu.
-
-**PILIHAN PEMAIN:**
-
-1. "Ingatlah, Meryt. Seorang pemimpin yang baik harus mampu mendengarkan rakyatnya."  
-   *(Istana +5)*
-
-2. "Ada saatnya seorang pemimpin harus bersikap tegas agar orang lain menghormatinya."  
-   *(Tentara +5)*
-
-3. "Bagaimana kalau kita menghabiskan sore ini bersama? Mari beri makan hewan-hewan di taman."  
-   *(Kepercayaan Satiah +10)*
 
 **Adegan berikutnya: Kamar Senu. Tengah malam.**
 
@@ -221,13 +223,13 @@ Seorang pelayan memeriksa wadah ramuan yang berada di samping buaian. Aroma ramu
    *(Kepercayaan Satiah -30)*
 
 2. "Jangan biarkan siapa pun mengetahui penyelidikan ini. Periksa ramuan dan cari tahu siapa yang terakhir menyentuhnya."  
-   *(Emas -5)*  
+   *(Emas -5, Kepercayaan Tiye +15)*  
    **Petunjuk:** Ditemukan segel milik utusan Raja Zarkan.
 
 3. "Panggil Ilyra. Aku pernah mendengar bahwa dia memahami berbagai ramuan dari negerinya."  
    *(Kepercayaan Ilyra +20)*
 
-**Adegan tambahan jika pemain memilih Ilyra:**
+**Jika memilih 3:**
 
 Ilyra datang memeriksa ramuan tersebut. Setelah mengamati warnanya dan mencium aromanya, ia segera meminta tabib mengganti ramuan yang digunakan.
 

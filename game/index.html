@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Great Pharaoh</title>
+<meta name="claude:search" content="Great Pharaoh adalah novel interaktif bergaya pixel untuk HP. Pemain menjadi Paroh muda, mengambil keputusan, dan memilih permaisuri.">
+<style>
+@font-face{font-family:px;src:url(https://cdn.jsdelivr.net/npm/@fontsource/pixelify-sans@5/files/pixelify-sans-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:px;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/@fontsource/pixelify-sans@5/files/pixelify-sans-latin-700-normal.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#0d0906;overflow:hidden;font-family:px,ui-monospace,monospace;color:#3b2412;user-select:none}
+#app{position:relative;height:100%;height:100dvh;max-width:520px;margin:0 auto;overflow:hidden;background:#1a110a}
+.px{background:#f6e4bd;border:3px solid #5a3410;box-shadow:inset 0 0 0 3px #d9a441,inset 0 0 0 5px #1f7a78,0 4px 0 #0008;border-radius:4px}
+button{font-family:inherit;color:inherit;cursor:pointer}
+#hud{position:absolute;z-index:5;left:0;right:0;top:env(safe-area-inset-top,0px);display:grid;grid-template-columns:repeat(6,1fr);gap:3px;padding:5px}
+.st{background:#24160bdd;border:2px solid #d9a441;border-radius:3px;color:#fbe9bd;text-align:center;font-size:10px;padding:2px 1px}
+.st b{display:block;font-size:14px}.bar{height:4px;background:#000;margin:1px 3px}.bar i{display:block;height:100%;background:#4fd1c5;transition:width .5s}
+#stage{position:absolute;left:0;right:0;top:0;height:64%;overflow:hidden}
+#bg{position:absolute;inset:0;background-size:cover;background-position:50% 50%;transition:background-position 6s ease-out,filter .4s}
+#chars{position:absolute;inset:0}
+.ch{position:absolute;bottom:0;object-fit:contain;object-position:bottom;transition:filter .25s,transform .25s;animation:in .35s;filter:drop-shadow(0 4px 6px #0009)}
+.dim{filter:brightness(.5) drop-shadow(0 4px 6px #0009)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+#tools{position:absolute;z-index:6;right:6px;top:calc(64% - 36px);display:flex;gap:4px}
+#tools button{background:#24160bdd;color:#fbe9bd;border:2px solid #d9a441;border-radius:3px;font-size:12px;padding:5px 8px}
+#tools button.on{background:#1f7a78}
+#box{position:absolute;left:6px;right:6px;bottom:calc(8px + env(safe-area-inset-bottom,0px));height:calc(36% - 24px);padding:20px 14px 12px;cursor:pointer}
+#name{position:absolute;top:-16px;left:12px;background:#7a2e1c;color:#ffe7b0;border:3px solid #d9a441;border-radius:3px;padding:2px 12px;font-weight:700;font-size:15px}
+#text{font-size:17px;line-height:1.45;height:100%;overflow-y:auto}
+#text.n{font-style:italic;color:#6a4424}
+#next{position:absolute;right:12px;bottom:8px;color:#b4791a;animation:bob .8s infinite alternate}@keyframes bob{to{transform:translateX(4px)}}
+.layer{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;background:#0b0704cc;overflow-y:auto}
+.layer>*{flex-shrink:0}
+.hide{display:none!important}
+.opt{width:100%;text-align:left;padding:13px 14px;font-size:15px;line-height:1.4}.opt:active{transform:translateY(2px)}
+.opt:disabled{filter:grayscale(1) brightness(.7);cursor:default}
+.opt small{display:block;color:#1f6a68;margin-top:4px;font-size:12px}
+.title{color:#ffd978;font-size:40px;font-weight:700;text-align:center;text-shadow:0 4px 0 #6b3a0d;line-height:1.05}
+.sub{color:#f6e4bd;text-align:center;font-size:15px;line-height:1.5}
+.btn{min-width:220px;padding:12px;font-size:17px;font-weight:700}
+.card{width:100%;padding:18px;font-size:15px;line-height:1.55}.card p{margin-bottom:10px}
+#toast{position:absolute;z-index:30;top:62px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:4px;align-items:center;pointer-events:none}
+#toast div{background:#24160bee;border:2px solid #d9a441;color:#fff;padding:4px 12px;font-size:14px;border-radius:3px;white-space:nowrap;animation:t 2.6s forwards}
+@keyframes t{0%{opacity:0;transform:translateY(8px)}10%,80%{opacity:1;transform:none}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}#toast div{animation:none}}
+</style></head><body>
+<div id="app">
+ <div id="stage"><div id="bg"></div><div id="chars"></div></div>
+ <div id="hud"></div>
+ <div id="tools"><button id="bAuto">Auto</button><button id="bLog">Log</button><button id="bSnd">♪</button><button id="bMenu">Menu</button></div>
+ <div id="box" class="px"><div id="name"></div><div id="text"></div><div id="next">▶</div></div>
+ <div id="layer" class="layer hide"></div>
+ <div id="toast"></div>
+</div>
+<script src="story.js"></script>
+<script>
+const $=s=>document.querySelector(s), img=n=>(window.IMGS&&IMGS[n])||'img/'+n+'.webp', KEY='greatpharaoh-v1';
+const STATS=['Emas','Gandum','Rakyat','Tentara','Dewa','Istana'], SELIR=['Nefret','Satiah','Ilyra','Tiye'];
+const N=STORY.nodes;
+let S, typing=null, auto=false, autoT, queue=[], log=[];
+const fresh=()=>({i:0,q:[],v:Object.fromEntries([...STATS,...SELIR].map(k=>[k,50])),pick:[],flag:{},bg:'tahta',cast:[],done:false});
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* tokoh: [gambar, jenis] ; p = potret, c = chibi */
+const WHO={Amenra:['amenra','p'],Nefret:['nefret','p'],Satiah:['satiah','p'],Ilyra:['ilyra','p'],Tiye:['tiye','p'],
+ Ptahmose:['ptahmose','p'],Hapu:['hapu','p'],Horemkar:['horemkar','p'],Petani:['petani','c'],Mandor:['mandor','c'],
+ 'Pekerja tua':['pekerja','c'],Meryt:['meryt','c'],Khaem:['khaem','c']};
+const HAS_FACE=['amenra','nefret','satiah','ilyra','tiye'];
+/* latar tiap adegan: [kata kunci judul adegan, gambar, posisi x] */
+const SCENES=[['Ruang takhta kerajaan Mesir','tahta_pagi',66],['Ruang sidang','tahta',50],['Kamar Nefret','harem_malam',27],
+ ['Lokasi pembangunan','konstruksi',45],['Taman','taman_sore',50],['Kamar Senu','harem_malam',68],['Ruang dewan','peta',50],
+ ['Ruang pribadi Ilyra','harem_malam',90],['Perbatasan','gurun_sore',35],['Ruang takhta','tahta_senja',66]];
+const faceOf=(x,w)=>w!=='Amenra'&&!SELIR.includes(w)?'':/!/.test(x)?(SELIR.includes(w)?'surprised':'serious'):/\?/.test(x)?'thinking':/senyum|sayang|bangga|Terima/i.test(x)?'charming':/tidak|jangan|harus/i.test(x)?'serious':'normal';
+const src=(w,face)=>img(WHO[w][0]+(HAS_FACE.includes(WHO[w][0])?'_'+(face||'normal'):''));
+
+function draw(list,active){ // list: [{k,src,type}]
+ const box=$('#chars'), n=list.length;
+ const old=[...box.children]; const keep=new Set();
+ list.forEach((c,idx)=>{
+  let el=old.find(e=>e.dataset.k===c.k); if(!el){el=new Image();el.className='ch';el.dataset.k=c.k;el.alt=c.k;box.appendChild(el)}
+  keep.add(el); if(el.getAttribute('src')!==c.src) el.src=c.src;
+  const chibi=c.type==='c', w=n>2?100/n+6:n===2?54:80, h=chibi?(n>2?34:46):(n>2?52:74);
+  el.style.width=w+'%'; el.style.height=h+'%';
+  el.style.left=(n===1?10:idx*(100-w)/(n-1))+'%'; el.style.bottom=chibi?'4%':'0';
+  el.classList.toggle('dim',!!active&&c.k!==active); el.style.zIndex=c.k===active?2:1;
+ });
+ old.forEach(e=>keep.has(e)||e.remove());
+}
+const person=(w,face)=>({k:w,src:src(w,face),type:WHO[w][1]});
+const extra=(k,file)=>({k,src:img(file),type:'c'});
+function show(node){
+ const w=node.w, face=faceOf(node.x,w);
+ if(w&&WHO[w]){
+  if(!S.cast.includes(w)) S.cast=[...S.cast.filter(c=>c!==w),w].slice(-2);
+  if(S.cast.length<2&&w!=='Amenra') S.cast.unshift('Amenra');
+  S.cast.sort((a,b)=>(b==='Amenra')-(a==='Amenra'));
+  draw(S.cast.map(c=>person(c,c===w?face:'normal')),w);
+ }else{ // narasi: tampilkan yang sedang diceritakan
+  const x=node.x; let l=null;
+  if(/keempat/i.test(x)) l=SELIR.map(s=>person(s));
+  else if(/Tangisan bayi|wadah ramuan yang berada/.test(x)) l=[extra('senu','senu_bayi')];
+  else if(/segel/i.test(x)) l=[person('Amenra','thinking')];
+  else if(/Meryt.*(Khaem|rubah)|kedua anaknya/.test(x)) l=[person('Meryt'),person('Khaem')];
+  else if(/Pasukan Raja Zarkan/.test(x)) l=[extra('t','musuh_tombak'),extra('z','zarkan'),extra('p','musuh_panah')];
+  else if(/seorang petani/.test(x)) l=[person('Amenra'),person('Petani')];
+  else if(/pekerja tua/.test(x)) l=[person('Pekerja tua')];
+  else if(/Para pekerja|banyak pekerja|para pekerja/.test(x)) l=[extra('a','pemahat'),extra('b','petani'),extra('c','pekerja')];
+  else if(/Para pejabat/.test(x)) l=[person('Ptahmose'),person('Horemkar'),person('Hapu')];
+  else if(/Tiye/.test(x)) l=[person('Tiye','surprised')];
+  else if(/Ilyra/.test(x)) l=[person('Ilyra','serious')];
+  if(l){S.cast=[];draw(l)}else[...$('#chars').children].forEach(e=>e.classList.add('dim'));
+ }
+}
+function setScene(title){
+ const s=SCENES.find(s=>title.includes(s[0]))||SCENES[0];
+ S.bg=s[1];S.x=s[2];S.cast=[];$('#chars').innerHTML='';paintBg();
+}
+function paintBg(){
+ const b=$('#bg');b.style.transition='none';b.style.backgroundImage=`url(${img('bg_'+S.bg)})`;
+ b.style.backgroundSize=S.bg==='peta'?'contain':'cover';b.style.backgroundRepeat='no-repeat';
+ b.style.backgroundPosition=`${Math.max(0,(S.x??50)-12)}% 50%`;b.offsetWidth;b.style.transition='';b.style.backgroundPosition=`${S.x??50}% 50%`;
+}
+function hud(){
+ $('#hud').innerHTML=STATS.map(k=>`<div class="st">${k}<b>${S.v[k]}</b><div class="bar"><i style="width:${S.v[k]}%"></i></div></div>`).join('');
+}
+function fx(list){
+ list.forEach(([k,d],n)=>{
+  S.v[k]=Math.max(0,Math.min(100,S.v[k]+d));
+  setTimeout(()=>{const e=document.createElement('div');e.textContent=(SELIR.includes(k)?'Percaya '+k:k)+(d>0?' +':' ')+d;e.style.color=d>0?'#8ff0b0':'#ff9d8a';const T=$('#toast');T.appendChild(e);while(T.children.length>4)T.firstChild.remove();setTimeout(()=>e.remove(),2700)},n*180);
+ });hud();
+}
+/* ---------- teks ---------- */
+function print(node){
+ clearTimeout(autoT);
+ const name=node.w?node.w+(node.th?' (dalam hati)':''):'';
+ $('#name').textContent=name;$('#name').classList.toggle('hide',!name);
+ const t=$('#text');t.className=(!node.w||node.th)?'n':'';t.textContent='';t.scrollTop=0;
+ show(node);log.push((name?name+': ':'')+node.x);
+ let i=0;const full=node.x;
+ const finish=()=>{clearInterval(typing?.id);typing=null;t.textContent=full;if(auto)autoT=setTimeout(step,900+full.length*40)};
+ typing={finish,id:setInterval(()=>{i+=2;t.textContent=full.slice(0,i);if(i%6===0)blip();if(i>=full.length)finish()},28)};
+}
+function tap(){ if(!$('#layer').classList.contains('hide'))return; if(typing)typing.finish(); else step(); }
+function layer(html){const l=$('#layer');l.innerHTML=html;l.classList.remove('hide');l.scrollTop=0;return l}
+const close=()=>$('#layer').classList.add('hide');
+function lose(){return ['Rakyat','Istana','Tentara'].some(k=>S.v[k]<=0)}
+function step(){
+ clearTimeout(autoT);
+ if(typing){typing.finish();return}
+ if(S.q.length){S.cur=S.q.shift();save();print(S.cur);return}
+ if(lose()){ending(5);return}
+ const node=N[S.i];
+ if(!node){ending(4);return}
+ S.i++;
+ if(node.if&&S.pick[node.if[0]]!==node.if[1]) return step();
+ if(node.t==='say'){S.cur=node;save();print(node)}
+ else if(node.t==='scene'){setScene(node.x);S.q.push({w:'',x:'— '+node.x+' —'});step()}
+ else if(node.t==='chapter'){
+  if(/Bab 5/i.test(node.x)&&S.flag.kanal){S.flag.kanal=0;fx([['Gandum',25]]);S.q.push({w:'',x:'Kanal yang digali bersama rakyat mulai mengairi ladang. Lumbung kembali terisi.'})}
+  if(/Bab 4/i.test(node.x)&&S.flag.paksa){fx([['Rakyat',-10]]);S.q.push({w:'',x:'Kabar buruk dari lokasi makam: para pekerja yang dipaksa siang malam akhirnya memberontak.'})}
+  S.cur={w:'',x:node.x};save();
+  layer(`<div class="title" style="font-size:30px">${node.x.replace(':','<br>')}</div><button class="px btn" id="go">Lanjut</button>`);
+  $('#go').onclick=()=>{close();step()};
+ }
+ else if(node.t==='choice'){S.i--;save();choose(node)}
+ else if(node.t==='final'){S.i--;save();finalChoice()}
+}
+const label=([k,d])=>(SELIR.includes(k)?'Percaya '+k:k)+(d>0?' +':' ')+d;
+function choose(node){
+ const l=layer('<div class="sub">Apa keputusanmu, Yang Mulia?</div>');l.style.justifyContent='flex-end';
+ node.o.forEach((o,k)=>{
+  const b=document.createElement('button');b.className='px opt';
+  const locked=o.need&&!S.flag[o.need];
+  b.textContent=o.x;const s=document.createElement('small');
+  s.textContent=locked?'Terkunci: butuh informasi dari Ilyra':o.fx.map(label).join(' · ')||(o.need?'Korban lebih sedikit':'Membuka strategi rahasia');
+  b.appendChild(s);b.disabled=!!locked;l.appendChild(b);
+  b.onclick=()=>{
+   l.style.justifyContent='';close();chime();
+   const nth=N.slice(0,S.i).filter(n=>n.t==='choice').length;
+   S.pick[nth]=k;S.i++;if(o.flag)S.flag[o.flag]=1;
+   const hurt=o.flag==='pimpin'&&S.v.Tentara<50;
+   fx(o.fx);log.push('» '+o.x);
+   S.q.push({w:'Amenra',x:o.x});
+   if(o.after)S.q.push({w:'',x:o.after});
+   if(hurt)S.q.push({w:'',x:'Sebatang panah musuh melukai bahu Paroh. Ia tetap berdiri di atas keretanya.'});
+   step();
+  };
+ });
+}
+function finalChoice(){
+ draw(SELIR.map(s=>person(s)));
+ const l=layer('<div class="sub">Siapa yang akan menjadi permaisuri?<br><small>Perlu Percaya minimal 60</small></div>');
+ [...SELIR,''].forEach((s,k)=>{
+  const b=document.createElement('button');b.className='px opt';
+  b.textContent=s||'Tidak memilih seorang pun';
+  if(s){const i=document.createElement('small');i.textContent='Percaya '+S.v[s];b.appendChild(i);b.disabled=S.v[s]<60}
+  b.onclick=()=>{chime();S.queen=k;timeSkip(k)};l.appendChild(b);
+ });
+}
+function timeSkip(k){
+ S.bg='taman_sore';S.x=50;paintBg();
+ draw([extra('k','khaem_besar'),extra('m','meryt_besar'),extra('s','senu_besar')]);
+ layer(`<div class="title" style="font-size:28px">Lima tahun kemudian</div><div class="sub">Pangeran Khaem, 13 tahun<br>Putri Meryt, 11 tahun<br>Pangeran Senu, 5 tahun</div><div style="display:flex;width:100%;height:190px;align-items:flex-end">${['khaem_besar','meryt_besar','senu_besar'].map((f,i)=>`<img src="${img(f)}" alt="" style="width:33%;height:${[100,90,70][i]}%;object-fit:contain;object-position:bottom">`).join('')}</div><button class="px btn" id="go">Lanjut</button>`);
+ $('#go').onclick=()=>ending(k);
+}
+function ending(k){
+ S.done=true;save();clearTimeout(autoT);
+ const e=STORY.endings[k], v=S.v;
+ const t=[['Yang Adil',v.Rakyat],['Sang Penakluk',v.Tentara],['Kekasih Para Dewa',v.Dewa],['Sang Pembangun',Math.max(v.Emas,v.Gandum)]].sort((a,b)=>b[1]-a[1])[0][0];
+ const l=layer(`<div class="sub">Akhir cerita</div><div class="title" style="font-size:28px">${e.n}</div><div class="px card">${e.p.map(p=>`<p>${p}</p>`).join('')}</div>${k<5?`<div class="sub">Gelarmu:<br><b style="color:#ffd978;font-size:24px">${t}</b></div>`:''}<div class="px card">${STORY.closing.map(p=>`<p>${p}</p>`).join('')}</div><button class="px btn" id="go">Main lagi</button>`);
+ l.style.justifyContent='flex-start';
+ $('#go').onclick=()=>{l.style.justifyContent='';start(fresh())};
+}
+function start(state){
+ S=state;log=[];$('#toast').innerHTML='';$('#chars').innerHTML='';close();paintBg();hud();$('#text').textContent='';$('#name').classList.add('hide');
+ if(S.done){ending(lose()?5:S.queen??4);return}
+ if(S.cur&&N[S.i]?.t!=='choice'&&N[S.i]?.t!=='final')print(S.cur); else step();
+}
+function title(){
+ clearTimeout(autoT);if(typing){clearInterval(typing.id);typing=null}
+ const old=load();
+ $('#bg').style.backgroundImage=`url(${img('bg_tahta')})`;$('#bg').style.backgroundSize='cover';
+ const l=layer(`<img src="${img('amenra_normal')}" alt="" style="height:34%"><div class="title">GREAT<br>PHARAOH</div><div class="sub">Mahkota yang Berat</div>${old&&!old.done?'<button class="px btn" id="cont">Lanjutkan</button>':''}<button class="px btn" id="new">Cerita baru</button>`);
+ $('#new').onclick=()=>{initAudio();start(fresh())};
+ if($('#cont'))$('#cont').onclick=()=>{initAudio();start(old)};
+}
+/* ---------- suara buatan (tanpa berkas) ---------- */
+let ac,sound=true,music;
+function tone(f,d,v,type,at=0){if(!ac||!sound)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+function initAudio(){
+ if(ac)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();
+ const scale=[220,233.1,277.2,293.7,329.6,349.2,415.3,440];let n=0;const mel=[0,2,3,4,3,2,1,0,4,5,4,3,2,3,2,0];
+ music=setInterval(()=>{if(document.hidden)return;tone(scale[mel[n%16]],.9,.035,'triangle');if(n%4===0)tone(110,1.8,.04,'sine');n++},480);
+}
+const blip=()=>tone(520,.03,.012,'square');
+const chime=()=>[523,659,784].forEach((f,i)=>tone(f,.25,.05,'square',i*.07));
+$('#box').onclick=tap;$('#stage').onclick=tap;
+document.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tap()}});
+$('#bAuto').onclick=e=>{auto=!auto;e.target.classList.toggle('on',auto);clearTimeout(autoT);if(auto&&!typing&&$('#layer').classList.contains('hide'))step()};
+$('#bSnd').onclick=e=>{initAudio();sound=!sound;e.target.textContent=sound?'♪':'✕♪'};
+function overlay(html){ // Log & Menu: menutup tanpa mengganggu pilihan yang sedang tampil
+ clearTimeout(autoT);const d=document.createElement('div');d.className='layer';d.style.zIndex=25;d.style.justifyContent='flex-start';d.innerHTML=html;$('#app').appendChild(d);return d}
+$('#bLog').onclick=()=>{const d=overlay('<button class="px btn">Tutup</button><div class="px card"></div>');const c=d.querySelector('.card');log.forEach(x=>{const p=document.createElement('p');p.textContent=x;c.appendChild(p)});d.querySelector('button').onclick=()=>d.remove();d.scrollTop=d.scrollHeight};
+$('#bMenu').onclick=()=>{if(!S)return;const d=overlay(`<div class="title" style="font-size:26px">Menu</div><div class="px card">${SELIR.map(s=>`<p>Percaya ${s}: <b>${S.v[s]}</b></p>`).join('')}<p>Permainan tersimpan otomatis.</p></div><button class="px btn" id="mc">Kembali</button><button class="px btn" id="mt">Ke layar judul</button>`);d.querySelector('#mc').onclick=()=>d.remove();d.querySelector('#mt').onclick=()=>{d.remove();title()}};
+S=fresh();hud();title();
+</script></body></html>

@@ -1,10 +1,14 @@
 # Great Pharaoh
 
-Game 2D pixel untuk HP: simulasi keseharian seorang Paroh.
+Novel interaktif untuk HP: keseharian Paroh Amenra dari penobatan sampai memilih permaisuri.
 
-## Aset
-- `assets/karakter/` - Paroh, selir, dan hewan peliharaan
-- `assets/benda/` - benda, perhiasan, makanan dan minuman
-- `assets/latar/` - latar istana, kamar, dan ruang tahta
+## Main
+Buka `game/index.html` di browser.
 
-Sebagian besar gambar karakter dan benda masih berupa lembar gabungan berlatar transparan dengan label, perlu dipotong sebelum dipakai.
+## Ubah cerita
+Sunting `cerita/naskah.md`, lalu jalankan `python3 game/build.py`.
+
+## Isi folder
+- `game/` - game (`index.html`, `story.js`, potongan gambar di `img/`)
+- `cerita/` - naskah dan rencana pertumbuhan anak
+- `assets/` - gambar asli (`karakter/`, `benda/`, `latar/`)

@@ -1,0 +1,8 @@
+"""Gabungkan game menjadi satu berkas HTML: python3 game/bundle.py keluaran.html"""
+import base64, json, pathlib, sys
+g = pathlib.Path(__file__).resolve().parent
+imgs = {f.stem: 'data:image/webp;base64,' + base64.b64encode(f.read_bytes()).decode() for f in sorted((g/'img').glob('*.webp'))}
+html = (g/'index.html').read_text(encoding='utf-8')
+story = (g/'story.js').read_text(encoding='utf-8')
+html = html.replace('<script src="story.js"></script>', '<script>window.IMGS=%s;\n%s</script>' % (json.dumps(imgs), story.replace('</', '<\\/')))
+pathlib.Path(sys.argv[1]).write_text(html, encoding='utf-8')
