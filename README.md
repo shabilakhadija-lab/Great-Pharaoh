@@ -1,6 +1,6 @@
 # Great Pharaoh
 
-Novel interaktif untuk HP: keseharian Paroh Amenra dari penobatan sampai memilih permaisuri.
+Novel interaktif untuk tablet (mendatar, 16:9): keseharian Paroh Amenra dari penobatan sampai memilih permaisuri.
 
 ## Main
 Buka `game/index.html` di browser.

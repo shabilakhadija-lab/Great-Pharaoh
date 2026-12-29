@@ -1,45 +1,46 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>Great Pharaoh</title>
-<meta name="claude:search" content="Great Pharaoh adalah novel interaktif bergaya pixel untuk HP. Pemain menjadi Paroh muda, mengambil keputusan, dan memilih permaisuri.">
+<meta name="claude:search" content="Great Pharaoh adalah novel interaktif bergaya pixel untuk tablet, layar mendatar 16:9. Pemain menjadi Paroh muda, mengambil keputusan, dan memilih permaisuri.">
 <style>
 @font-face{font-family:px;src:url(https://cdn.jsdelivr.net/npm/@fontsource/pixelify-sans@5/files/pixelify-sans-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:px;font-weight:700;src:url(https://cdn.jsdelivr.net/npm/@fontsource/pixelify-sans@5/files/pixelify-sans-latin-700-normal.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;background:#0d0906;overflow:hidden;font-family:px,ui-monospace,monospace;color:#3b2412;user-select:none}
-#app{position:relative;height:100%;height:100dvh;max-width:520px;margin:0 auto;overflow:hidden;background:#1a110a}
-.px{background:#f6e4bd;border:3px solid #5a3410;box-shadow:inset 0 0 0 3px #d9a441,inset 0 0 0 5px #1f7a78,0 4px 0 #0008;border-radius:4px}
+html,body{height:100%;background:#000;overflow:hidden;font-family:px,ui-monospace,monospace;color:#3b2412;user-select:none}
+/* kanvas tetap 1280x720 (16:9), diskalakan memenuhi layar */
+#app{position:absolute;left:50%;top:50%;width:1280px;height:720px;overflow:hidden;background:#1a110a;transform:translate(-50%,-50%) scale(var(--s,1))}
+.px{background:#f6e4bd;border:4px solid #5a3410;box-shadow:inset 0 0 0 4px #d9a441,inset 0 0 0 7px #1f7a78,0 5px 0 #0008;border-radius:6px}
 button{font-family:inherit;color:inherit;cursor:pointer}
-#hud{position:absolute;z-index:5;left:0;right:0;top:env(safe-area-inset-top,0px);display:grid;grid-template-columns:repeat(6,1fr);gap:3px;padding:5px}
-.st{background:#24160bdd;border:2px solid #d9a441;border-radius:3px;color:#fbe9bd;text-align:center;font-size:10px;padding:2px 1px}
-.st b{display:block;font-size:14px}.bar{height:4px;background:#000;margin:1px 3px}.bar i{display:block;height:100%;background:#4fd1c5;transition:width .5s}
-#stage{position:absolute;left:0;right:0;top:0;height:64%;overflow:hidden}
+#hud{position:absolute;z-index:5;left:0;right:0;top:0;display:grid;grid-template-columns:repeat(6,150px);justify-content:center;gap:8px;padding:8px}
+.st{background:#24160bdd;border:2px solid #d9a441;border-radius:4px;color:#fbe9bd;text-align:center;font-size:15px;padding:3px 2px}
+.st b{display:inline;font-size:18px;margin-left:8px}.bar{height:5px;background:#000;margin:2px 6px}.bar i{display:block;height:100%;background:#4fd1c5;transition:width .5s}
+#stage{position:absolute;left:0;right:0;top:0;height:520px;overflow:hidden}
 #bg{position:absolute;inset:0;background-size:cover;background-position:50% 50%;transition:background-position 6s ease-out,filter .4s}
 #chars{position:absolute;inset:0}
-.ch{position:absolute;bottom:0;object-fit:contain;object-position:bottom;transition:filter .25s,transform .25s;animation:in .35s;filter:drop-shadow(0 4px 6px #0009)}
+.ch{position:absolute;bottom:0;translate:-50% 0;transition:filter .25s,left .3s;animation:in .35s;filter:drop-shadow(0 4px 6px #0009)}
 .dim{filter:brightness(.5) drop-shadow(0 4px 6px #0009)}
 @keyframes in{from{opacity:0;transform:translateY(14px)}}
-#tools{position:absolute;z-index:6;right:6px;top:calc(64% - 36px);display:flex;gap:4px}
-#tools button{background:#24160bdd;color:#fbe9bd;border:2px solid #d9a441;border-radius:3px;font-size:12px;padding:5px 8px}
+#tools{position:absolute;z-index:6;right:12px;top:470px;display:flex;gap:8px}
+#tools button{background:#24160bdd;color:#fbe9bd;border:2px solid #d9a441;border-radius:4px;font-size:17px;padding:8px 16px}
 #tools button.on{background:#1f7a78}
-#box{position:absolute;left:6px;right:6px;bottom:calc(8px + env(safe-area-inset-bottom,0px));height:calc(36% - 24px);padding:20px 14px 12px;cursor:pointer}
-#name{position:absolute;top:-16px;left:12px;background:#7a2e1c;color:#ffe7b0;border:3px solid #d9a441;border-radius:3px;padding:2px 12px;font-weight:700;font-size:15px}
-#text{font-size:17px;line-height:1.45;height:100%;overflow-y:auto}
+#box{position:absolute;left:12px;right:12px;bottom:10px;height:190px;padding:26px 30px 10px;cursor:pointer}
+#name{position:absolute;top:-20px;left:24px;background:#7a2e1c;color:#ffe7b0;border:4px solid #d9a441;border-radius:4px;padding:3px 20px;font-weight:700;font-size:22px}
+#text{font-size:23px;line-height:1.4;height:100%;overflow-y:auto;padding-right:30px}
 #text.n{font-style:italic;color:#6a4424}
-#next{position:absolute;right:12px;bottom:8px;color:#b4791a;animation:bob .8s infinite alternate}@keyframes bob{to{transform:translateX(4px)}}
-.layer{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;background:#0b0704cc;overflow-y:auto}
+#next{position:absolute;right:20px;bottom:12px;font-size:22px;color:#b4791a;animation:bob .8s infinite alternate}@keyframes bob{to{transform:translateX(4px)}}
+.layer{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;padding:24px;background:#0b0704cc;overflow-y:auto}
 .layer>*{flex-shrink:0}
 .hide{display:none!important}
-.opt{width:100%;text-align:left;padding:13px 14px;font-size:15px;line-height:1.4}.opt:active{transform:translateY(2px)}
+.opt{width:820px;text-align:left;padding:14px 22px;font-size:21px;line-height:1.35}.opt:active{transform:translateY(2px)}
 .opt:disabled{filter:grayscale(1) brightness(.7);cursor:default}
-.opt small{display:block;color:#1f6a68;margin-top:4px;font-size:12px}
-.title{color:#ffd978;font-size:40px;font-weight:700;text-align:center;text-shadow:0 4px 0 #6b3a0d;line-height:1.05}
-.sub{color:#f6e4bd;text-align:center;font-size:15px;line-height:1.5}
-.btn{min-width:220px;padding:12px;font-size:17px;font-weight:700}
-.card{width:100%;padding:18px;font-size:15px;line-height:1.55}.card p{margin-bottom:10px}
-#toast{position:absolute;z-index:30;top:62px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:4px;align-items:center;pointer-events:none}
-#toast div{background:#24160bee;border:2px solid #d9a441;color:#fff;padding:4px 12px;font-size:14px;border-radius:3px;white-space:nowrap;animation:t 2.6s forwards}
+.opt small{display:block;color:#1f6a68;margin-top:4px;font-size:16px}
+.title{color:#ffd978;font-size:60px;font-weight:700;text-align:center;text-shadow:0 5px 0 #6b3a0d;line-height:1.05}
+.sub{color:#f6e4bd;text-align:center;font-size:21px;line-height:1.5}
+.btn{min-width:300px;padding:14px;font-size:23px;font-weight:700}
+.card{width:900px;padding:24px 30px;font-size:21px;line-height:1.55}.card p{margin-bottom:10px}
+#toast{position:absolute;z-index:30;top:66px;left:20px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;pointer-events:none}
+#toast div{background:#24160bee;border:2px solid #d9a441;color:#fff;padding:5px 14px;font-size:19px;border-radius:4px;white-space:nowrap;animation:t 2.6s forwards}
 @keyframes t{0%{opacity:0;transform:translateY(8px)}10%,80%{opacity:1;transform:none}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}#toast div{animation:none}}
 </style></head><body>
@@ -79,9 +80,9 @@ function draw(list,active){ // list: [{k,src,type}]
  list.forEach((c,idx)=>{
   let el=old.find(e=>e.dataset.k===c.k); if(!el){el=new Image();el.className='ch';el.dataset.k=c.k;el.alt=c.k;box.appendChild(el)}
   keep.add(el); if(el.getAttribute('src')!==c.src) el.src=c.src;
-  const chibi=c.type==='c', w=n>2?100/n+6:n===2?54:80, h=chibi?(n>2?34:46):(n>2?52:74);
-  el.style.width=w+'%'; el.style.height=h+'%';
-  el.style.left=(n===1?10:idx*(100-w)/(n-1))+'%'; el.style.bottom=chibi?'4%':'0';
+  const chibi=c.type==='c', pos=[[50],[27,73],[20,50,80],[14,38,62,86]][n-1];
+  el.style.height=(chibi?(c.k==='senu'?55:66):90)+'%';
+  el.style.left=pos[idx]+'%'; el.style.bottom=chibi?'3%':'0';
   el.classList.toggle('dim',!!active&&c.k!==active); el.style.zIndex=c.k===active?2:1;
  });
  old.forEach(e=>keep.has(e)||e.remove());
@@ -142,7 +143,7 @@ function print(node){
 }
 function tap(){ if(!$('#layer').classList.contains('hide'))return; if(typing)typing.finish(); else step(); }
 function layer(html){const l=$('#layer');l.innerHTML=html;l.classList.remove('hide');l.scrollTop=0;return l}
-const close=()=>$('#layer').classList.add('hide');
+const close=()=>{$('#layer').classList.add('hide');$('#layer').style.background=''};
 function lose(){return ['Rakyat','Istana','Tentara'].some(k=>S.v[k]<=0)}
 function step(){
  clearTimeout(autoT);
@@ -200,7 +201,7 @@ function finalChoice(){
 function timeSkip(k){
  S.bg='taman_sore';S.x=50;paintBg();
  draw([extra('k','khaem_besar'),extra('m','meryt_besar'),extra('s','senu_besar')]);
- layer(`<div class="title" style="font-size:28px">Lima tahun kemudian</div><div class="sub">Pangeran Khaem, 13 tahun<br>Putri Meryt, 11 tahun<br>Pangeran Senu, 5 tahun</div><div style="display:flex;width:100%;height:190px;align-items:flex-end">${['khaem_besar','meryt_besar','senu_besar'].map((f,i)=>`<img src="${img(f)}" alt="" style="width:33%;height:${[100,90,70][i]}%;object-fit:contain;object-position:bottom">`).join('')}</div><button class="px btn" id="go">Lanjut</button>`);
+ layer(`<div class="title" style="font-size:28px">Lima tahun kemudian</div><div class="sub">Pangeran Khaem, 13 tahun<br>Putri Meryt, 11 tahun<br>Pangeran Senu, 5 tahun</div><div style="display:flex;width:100%;width:700px;height:260px;align-items:flex-end">${['khaem_besar','meryt_besar','senu_besar'].map((f,i)=>`<img src="${img(f)}" alt="" style="width:33%;height:${[100,90,70][i]}%;object-fit:contain;object-position:bottom">`).join('')}</div><button class="px btn" id="go">Lanjut</button>`);
  $('#go').onclick=()=>ending(k);
 }
 function ending(k){
@@ -220,7 +221,7 @@ function title(){
  clearTimeout(autoT);if(typing){clearInterval(typing.id);typing=null}
  const old=load();
  $('#bg').style.backgroundImage=`url(${img('bg_tahta')})`;$('#bg').style.backgroundSize='cover';
- const l=layer(`<img src="${img('amenra_normal')}" alt="" style="height:34%"><div class="title">GREAT<br>PHARAOH</div><div class="sub">Mahkota yang Berat</div>${old&&!old.done?'<button class="px btn" id="cont">Lanjutkan</button>':''}<button class="px btn" id="new">Cerita baru</button>`);
+ const l=layer(`<img src="${img('amenra_normal')}" alt="" style="height:320px"><div class="title">GREAT PHARAOH</div><div class="sub">Mahkota yang Berat</div>${old&&!old.done?'<button class="px btn" id="cont">Lanjutkan</button>':''}<button class="px btn" id="new">Cerita baru</button>`);l.style.background='#0b0704f2';
  $('#new').onclick=()=>{initAudio();start(fresh())};
  if($('#cont'))$('#cont').onclick=()=>{initAudio();start(old)};
 }
@@ -242,5 +243,7 @@ function overlay(html){ // Log & Menu: menutup tanpa mengganggu pilihan yang sed
  clearTimeout(autoT);const d=document.createElement('div');d.className='layer';d.style.zIndex=25;d.style.justifyContent='flex-start';d.innerHTML=html;$('#app').appendChild(d);return d}
 $('#bLog').onclick=()=>{const d=overlay('<button class="px btn">Tutup</button><div class="px card"></div>');const c=d.querySelector('.card');log.forEach(x=>{const p=document.createElement('p');p.textContent=x;c.appendChild(p)});d.querySelector('button').onclick=()=>d.remove();d.scrollTop=d.scrollHeight};
 $('#bMenu').onclick=()=>{if(!S)return;const d=overlay(`<div class="title" style="font-size:26px">Menu</div><div class="px card">${SELIR.map(s=>`<p>Percaya ${s}: <b>${S.v[s]}</b></p>`).join('')}<p>Permainan tersimpan otomatis.</p></div><button class="px btn" id="mc">Kembali</button><button class="px btn" id="mt">Ke layar judul</button>`);d.querySelector('#mc').onclick=()=>d.remove();d.querySelector('#mt').onclick=()=>{d.remove();title()}};
+const fit=()=>$('#app').style.setProperty('--s',Math.min(innerWidth/1280,innerHeight/720));
+addEventListener('resize',fit);fit();
 S=fresh();hud();title();
 </script></body></html>
