@@ -169,8 +169,13 @@ const queen=()=>{const st=window.GP.load();return st&&st.done&&st.queen<4?['Nefr
 function familyNpc(){const Q=queen(),spot={Nefret:[[3,13],[5,21]],Satiah:[[18,13],[9,18]],Ilyra:[[6,16],[12,18]],Tiye:[[15,15],[14,21]]},kids=[['Pangeran Khaem',[13,12]],['Putri Meryt',[7,12]]];
  const of=n=>NPC0.find(a=>a.name===n),list=[];
  for(const n of Object.keys(spot)){const b=of(n),q=n===Q;list.push(mk([n,'family',q?{...b.look,crownQ:1,band:'#f2c14e'}:b.look,q?[[4,4],[11,13],[5,4],[3,4]]:[spot[n][0],spot[n][1],spot[n][0],spot[n][1]],q?['Sebagai permaisuri, hamba menanti Anda.','Istana tenang hari ini.','Kita menjaga Mesir bersama.']:b.say]))}
- kids.forEach(([n,a],i)=>{const b=of(n);list.push(mk([n,'kid',b.look,[a,[a[0],a[1]+6],a,[15+i*5,4]],b.say]))});return list}
+ kids.forEach(([n,a],i)=>{const b=of(n);list.push(mk([n,'kid',b.look,[a,[a[0],a[1]+6],a,[15+i*5,4]],b.say]))});
+ negeri.selirBaru().forEach(n=>list.push(selirNpc(n,1)));return list}
 const NPC0=NPC;
+/* selir yang diangkat lewat menu Harem ikut tinggal di istana */
+const SELIR_BARU={Neferu:[[[6,11],[10,23],[21,16],[2,5]],['Hamba sudah menata sesaji pagi.','Terima kasih telah mempercayai hamba.','Di sisi Anda hamba tidak lagi takut.']],
+ Sitre:[[[15,15],[20,10],[13,22],[23,5]],['Mau hamba tuangkan minuman?','Para pedagang menitip salam.','Istana terasa seperti rumah sekarang.']]};
+const selirNpc=(n,keluarga)=>{const[at,say]=SELIR_BARU[n];return mk([n,'family',{dress:1},keluarga?(n==='Neferu'?[[2,19],[9,12],[2,19],[6,4]]:[[20,19],[12,21],[20,19],[7,4]]):at,say])};
 const MAPS={latihan:{N:28,ROOMS:DRILL_ROOMS,OBJ:DRILL_OBJ,wall:new Set(),NPC:DRILL_NPC,beasts:[beast('horse',7,5),beast('horse',12,5),beast('horse',4,23)],base:'#c6a36c'},
  keluarga:{N:24,ROOMS:FAM_ROOMS,OBJ:FAM_OBJ,wall:FAM_WALL,NPC:[],beasts:[beast('cat',12,12)],base:'#c2a477'},kuil:{N:24,ROOMS:TEMPLE_ROOMS,OBJ:TEMPLE_OBJ,wall:new Set(),NPC:TEMPLE_NPC,beasts:[beast('cat',6,13),beast('cat',17,14)],base:'#c2a477'},
  ladang:{N:28,ROOMS:FARM_ROOMS,OBJ:FARM_OBJ,wall:new Set(),NPC:FARM_NPC,beasts:FARM_BEASTS,base:'#b39a62'},istana:{N:26,ROOMS,OBJ,wall,NPC,beasts:[beast('cat',21,14)],base:'#c2a477'},
@@ -378,7 +383,7 @@ function ride(moving){const[x,y]=iso(me.px+.5,me.py+.5),d=me.flip?-1:1;g.save();
  animalBody('horse',d,moving);g.restore();figure(me,x,y-8,false,1);R(x-11,y-15,22,11,GOLD);R(x-11,y-15,22,2,'#b23a34');wheel(x,y-6);R(x+d*10,y-12,d*10,1,'#6b431d')}
 /* sprite pixel dari chibi: Paroh dan selir punya pose jalan, lainnya satu pose */
 const POSED={Nefret:'nefret',Satiah:'satiah',Ilyra:'ilyra',Tiye:'tiye'};
-const ART=[[/Khaem/,'khaem'],[/Meryt$/,'meryt'],[/Wazir/,'ptahmose'],[/Jenderal/,'horemkar'],[/Pemanah/,'pemanah'],[/Prajurit/,'prajurit'],[/Pengawal|Penjaga/,'pengawal'],[/Wanita|Dayang|Penenun|Petani Mery/,'dayang'],[/Imam|Pendeta/,'hapu'],[/Pelayan|Roti/,'pelayan'],[/Juru Masak|Pemusik|Pedagang|Ibu Rumah/,'jamuan'],[/Kebun|Gembala/,'pembawaair'],[/Rempah/,'bendahara'],[/Tembikar|Emas/,'pemahat'],[/Nelayan|Petani Ta|Petani Kha/,'pekerja'],[/Pengawas/,'mandor'],[/Petani/,'petani'],[/Tut/,'khaem'],[/Nani/,'meryt']];
+const ART=[[/Khaem/,'khaem'],[/Meryt$/,'meryt'],[/Wazir/,'ptahmose'],[/Jenderal/,'horemkar'],[/Pemanah/,'pemanah'],[/Prajurit/,'prajurit'],[/Pengawal|Penjaga/,'pengawal'],[/Wanita|Dayang|Penenun|Petani Mery/,'dayang'],[/Imam|Pendeta/,'hapu'],[/Pelayan|Roti/,'pelayan'],[/Juru Masak|Pemusik|Pedagang|Ibu Rumah/,'jamuan'],[/Kebun|Gembala/,'pembawaair'],[/Rempah/,'bendahara'],[/Tembikar|Emas/,'pemahat'],[/Nelayan|Petani Ta|Petani Kha/,'pekerja'],[/Pengawas/,'mandor'],[/Petani/,'petani'],[/Tut/,'khaem'],[/Nani/,'meryt'],[/Neferu/,'dayang'],[/Sitre/,'jamuan']];
 const PICS={};function pic(n){if(!PICS[n]){PICS[n]=new Image();PICS[n].src=img('w_'+n)}return PICS[n]}
 const img=n=>(window.IMGS&&window.IMGS[n])||'img/'+n+'.webp';
 const TINT={1:[244,190,80],2:[80,150,190]},TINTED=new Map();
@@ -497,7 +502,8 @@ q('#isAgenda').onclick=()=>dlg('Agenda hari ini',AGENDA.map(([k,n])=>(S.done[k]?
 q('#isDlg').style.whiteSpace='pre-line';
 q('#isMap').onclick=()=>dlg('Peta','Pergi ke mana?',[['Istana',()=>travel('istana')],['Kota dan pasar',()=>travel('kota')],['Kuil',()=>travel('kuil')],['Ladang',()=>travel('ladang')],['Lapangan latihan',()=>travel('latihan')],['Paviliun keluarga',()=>travel('keluarga')],['Tetap di sini']]);
 q('#isBag').onclick=()=>dlg('Tas',[...Object.entries(S.items).map(([k,v])=>k+' × '+v),...(S.bunga?['Teratai biru × '+S.bunga]:[])].join('\n')||'Tas masih kosong. Belanja di pasar kota.');
-negeri=window.Negeri({root,S,save,msg,hud,fajar:()=>pass(1440-S.min+360)});
+const sinkron=()=>{for(const n of negeri.selirBaru())if(!MAPS.istana.NPC.some(a=>a.name===n)){const a=selirNpc(n);[a.x,a.y]=a.at[phase()];a.px=a.x;a.py=a.y;MAPS.istana.NPC.push(a)}if(S.map==='keluarga')useMap('keluarga')};
+negeri=window.Negeri({root,S,save,msg,hud,fajar:()=>pass(1440-S.min+360),sinkron:()=>sinkron()});sinkron();
 q('#isState').onclick=()=>{if(negeri.terbuka())return negeri.tutup();decorOff();q('#isDlg').hidden=true;me.p=[];negeri.buka()};
 q('#isDecor').onclick=()=>{if(deco)return decorOff();deco={pick:'jalan',r:0};shelf();msg('Pilih benda, lalu ketuk lantai. Ambil: simpan lagi dan uangnya kembali.')};
 q('#isWait').onclick=()=>{pass(180);S.kenyang=clamp(S.kenyang-10);save();msg('Tiga jam berlalu.')};
