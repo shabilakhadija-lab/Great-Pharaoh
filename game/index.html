@@ -83,14 +83,15 @@ function draw(list,active){ // list: [{k,src,type}]
   let el=old.find(e=>e.dataset.k===c.k); if(!el){el=new Image();el.className='ch';el.dataset.k=c.k;el.alt=c.k;box.appendChild(el)}
   keep.add(el); if(el.getAttribute('src')!==c.src) el.src=c.src;
   const chibi=c.type==='c', pos=[[50],[27,73],[20,50,80],[14,38,62,86]][n-1];
-  el.style.height=(chibi?(c.k==='senu'?55:66):90)+'%';
-  el.style.left=pos[idx]+'%'; el.style.bottom=chibi?'3%':'0';
+   el.style.height=(chibi?HIGH[c.file]||90:90)+'%';
+  el.style.left=pos[idx]+'%'; el.style.bottom=/senu_(bayi|merangkak)/.test(c.file||'')?'24%':'0';
   el.classList.toggle('dim',!!active&&c.k!==active); el.style.zIndex=c.k===active?2:1;
  });
  old.forEach(e=>keep.has(e)||e.remove());
 }
-const person=(w,face)=>({k:w,src:src(w,face),type:WHO[w][1]});
-const extra=(k,file)=>({k,src:img(file),type:'c'});
+const person=(w,face)=>({k:w,src:src(w,face),type:WHO[w][1],file:WHO[w][0]});
+const extra=(k,file)=>({k,src:img(file),type:'c',file});
+const HIGH={meryt:68,khaem:76,senu_bayi:42,senu_merangkak:40,senu_besar:58,meryt_besar:84};
 function show(node){
  const w=node.w, face=faceOf(node.x,w);
  if(w&&WHO[w]){
@@ -250,4 +251,5 @@ const fit=()=>$('#app').style.setProperty('--s',Math.min(innerWidth/1280,innerHe
 addEventListener('resize',fit);fit();
 S=fresh();hud();title();
 </script>
+<script src="seni.js"></script>
 <script src="istana.js"></script></body></html>

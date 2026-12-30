@@ -15,3 +15,5 @@ Sunting `cerita/naskah.md`, lalu jalankan `python3 game/build.py`.
 - `game/` - game (`index.html`, `story.js`, potongan gambar di `img/`)
 - `cerita/` - naskah dan rencana pertumbuhan anak
 - `assets/` - gambar asli (`karakter/`, `benda/`, `latar/`)
+
+Gambar: `game/seni.js` menggambar dunia jelajah, `game/potong_gambar.py` memotong lembar aset menjadi gambar cerita dan sprite jalan.
