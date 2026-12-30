@@ -5,6 +5,9 @@ Novel interaktif untuk tablet (mendatar, 16:9): keseharian Paroh Amenra dari pen
 ## Main
 Buka `game/index.html` di browser.
 
+## Jelajahi istana
+Pilih "Jelajahi istana" di layar judul (kode di `game/istana.js`). Rancangan lengkap dunia game ada di `cerita/rancangan_dunia.md`.
+
 ## Ubah cerita
 Sunting `cerita/naskah.md`, lalu jalankan `python3 game/build.py`.
 

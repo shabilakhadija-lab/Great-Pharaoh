@@ -54,6 +54,8 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 </div>
 <script src="story.js"></script>
 <script>
+// jembatan untuk istana.js
+window.GP={fresh:()=>fresh(),load:()=>load(),start:s=>start(s),title:()=>title()};
 const $=s=>document.querySelector(s), img=n=>(window.IMGS&&IMGS[n])||'img/'+n+'.webp', KEY='greatpharaoh-v1';
 const STATS=['Emas','Gandum','Rakyat','Tentara','Dewa','Istana'], SELIR=['Nefret','Satiah','Ilyra','Tiye'];
 const N=STORY.nodes;
@@ -221,8 +223,9 @@ function title(){
  clearTimeout(autoT);if(typing){clearInterval(typing.id);typing=null}
  const old=load();
  $('#bg').style.backgroundImage=`url(${img('bg_tahta')})`;$('#bg').style.backgroundSize='cover';
- const l=layer(`<img src="${img('amenra_normal')}" alt="" style="height:320px"><div class="title">GREAT PHARAOH</div><div class="sub">Mahkota yang Berat</div>${old&&!old.done?'<button class="px btn" id="cont">Lanjutkan</button>':''}<button class="px btn" id="new">Cerita baru</button>`);l.style.background='#0b0704f2';
+ const l=layer(`<img src="${img('amenra_normal')}" alt="" style="height:250px"><div class="title">GREAT PHARAOH</div><div class="sub">Mahkota yang Berat</div>${old&&!old.done?'<button class="px btn" id="cont">Lanjutkan</button>':''}<button class="px btn" id="new">Cerita baru</button><button class="px btn" id="palace">Jelajahi istana</button>`);l.style.background='#0b0704f2';
  $('#new').onclick=()=>{initAudio();start(fresh())};
+ $('#palace').onclick=()=>{initAudio();close();Istana.show()};
  if($('#cont'))$('#cont').onclick=()=>{initAudio();start(old)};
 }
 /* ---------- suara buatan (tanpa berkas) ---------- */
@@ -246,4 +249,5 @@ $('#bMenu').onclick=()=>{if(!S)return;const d=overlay(`<div class="title" style=
 const fit=()=>$('#app').style.setProperty('--s',Math.min(innerWidth/1280,innerHeight/720));
 addEventListener('resize',fit);fit();
 S=fresh();hud();title();
-</script></body></html>
+</script>
+<script src="istana.js"></script></body></html>
