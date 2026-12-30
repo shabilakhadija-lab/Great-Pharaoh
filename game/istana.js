@@ -173,9 +173,15 @@ function familyNpc(){const Q=queen(),spot={Nefret:[[3,13],[5,21]],Satiah:[[18,13
  negeri.selirBaru().forEach(n=>list.push(selirNpc(n,1)));return list}
 const NPC0=NPC;
 /* selir yang diangkat lewat menu Harem ikut tinggal di istana */
-const SELIR_BARU={Neferu:[[[6,11],[10,23],[21,16],[2,5]],['Hamba sudah menata sesaji pagi.','Terima kasih telah mempercayai hamba.','Di sisi Anda hamba tidak lagi takut.']],
- Sitre:[[[15,15],[20,10],[13,22],[23,5]],['Mau hamba tuangkan minuman?','Para pedagang menitip salam.','Istana terasa seperti rumah sekarang.']]};
-const selirNpc=(n,keluarga)=>{const[at,say]=SELIR_BARU[n];return mk([n,'family',{dress:1},keluarga?(n==='Neferu'?[[2,19],[9,12],[2,19],[6,4]]:[[20,19],[12,21],[20,19],[7,4]]):at,say])};
+const SELIR_BARU={Neferu:[[[6,11],[9,24],[21,16],[2,5]],['Hamba sudah menata sesaji pagi.','Terima kasih telah mempercayai hamba.','Di sisi Anda hamba tidak lagi takut.']],
+ Sitre:[[[15,15],[20,10],[11,20],[22,4]],['Mau hamba tuangkan minuman?','Para pedagang menitip salam.','Istana terasa seperti rumah sekarang.']],
+ Selene:[[[22,4],[22,11],[20,4],[23,4]],['Semalam bintangnya terang sekali.','Angin utara berbau laut.','Hamba mulai mencintai negeri ini.']],
+ Kiya:[[[14,24],[8,20],[11,20],[21,4]],['Kuda-kuda sudah hamba periksa.','Terlalu lama duduk membuat hamba gelisah.','Panggil hamba bila perbatasan terancam.']],
+ Iset:[[[19,4],[12,7],[20,11],[20,4]],['Gudang timur sudah hamba hitung.','Angka tidak pernah berbohong.','Anda tampak lelah, Yang Mulia.']],
+ Amani:[[[14,15],[13,24],[9,24],[6,4]],['Di selatan, mentari lebih ramah.','Rakyat menitipkan salam.','Duduklah, hamba akan bernyanyi.']],
+ Lian:[[[6,11],[19,11],[21,16],[6,3]],['Teh sudah hangat, Yang Mulia.','Pola tenun baru ini untuk Anda.','Bunga di sini harum sekali.']]};
+const selirNpc=(n,keluarga)=>{const[at,say]=SELIR_BARU[n];return mk([n,'family',{dress:1},keluarga?DI_PAVILIUN[n]:at,say])};
+const DI_PAVILIUN={Neferu:[[2,19],[9,12],[2,19],[6,4]],Sitre:[[20,19],[12,21],[20,19],[7,4]],Selene:[[2,13],[6,12],[2,13],[2,4]],Kiya:[[20,13],[16,12],[20,13],[20,4]],Iset:[[6,21],[3,17],[6,21],[7,3]],Amani:[[15,20],[18,17],[15,20],[16,4]],Lian:[[11,12],[11,18],[11,12],[15,4]]};
 const MAPS={latihan:{N:28,ROOMS:DRILL_ROOMS,OBJ:DRILL_OBJ,wall:new Set(),NPC:DRILL_NPC,beasts:[beast('horse',7,5),beast('horse',12,5),beast('horse',4,23)],base:'#c6a36c'},
  keluarga:{N:24,ROOMS:FAM_ROOMS,OBJ:FAM_OBJ,wall:FAM_WALL,NPC:[],beasts:[beast('cat',12,12)],base:'#c2a477'},kuil:{N:24,ROOMS:TEMPLE_ROOMS,OBJ:TEMPLE_OBJ,wall:new Set(),NPC:TEMPLE_NPC,beasts:[beast('cat',6,13),beast('cat',17,14)],base:'#c2a477'},
  ladang:{N:28,ROOMS:FARM_ROOMS,OBJ:FARM_OBJ,wall:new Set(),NPC:FARM_NPC,beasts:FARM_BEASTS,base:'#b39a62'},istana:{N:26,ROOMS,OBJ,wall,NPC,beasts:[beast('cat',21,14)],base:'#c2a477'},
@@ -382,8 +388,8 @@ const arrows=[],prints=[];let negeri=null;
 function ride(moving){const[x,y]=iso(me.px+.5,me.py+.5),d=me.flip?-1:1;g.save();g.translate(Math.round(x+d*24),Math.round(y));
  animalBody('horse',d,moving);g.restore();figure(me,x,y-8,false,1);R(x-11,y-15,22,11,GOLD);R(x-11,y-15,22,2,'#b23a34');wheel(x,y-6);R(x+d*10,y-12,d*10,1,'#6b431d')}
 /* sprite pixel dari chibi: Paroh dan selir punya pose jalan, lainnya satu pose */
-const POSED={Nefret:'nefret',Satiah:'satiah',Ilyra:'ilyra',Tiye:'tiye'};
-const ART=[[/Khaem/,'khaem'],[/Meryt$/,'meryt'],[/Wazir/,'ptahmose'],[/Jenderal/,'horemkar'],[/Pemanah/,'pemanah'],[/Prajurit/,'prajurit'],[/Pengawal|Penjaga/,'pengawal'],[/Wanita|Dayang|Penenun|Petani Mery/,'dayang'],[/Imam|Pendeta/,'hapu'],[/Pelayan|Roti/,'pelayan'],[/Juru Masak|Pemusik|Pedagang|Ibu Rumah/,'jamuan'],[/Kebun|Gembala/,'pembawaair'],[/Rempah/,'bendahara'],[/Tembikar|Emas/,'pemahat'],[/Nelayan|Petani Ta|Petani Kha/,'pekerja'],[/Pengawas/,'mandor'],[/Petani/,'petani'],[/Tut/,'khaem'],[/Nani/,'meryt'],[/Neferu/,'dayang'],[/Sitre/,'jamuan']];
+const POSED={Nefret:'nefret',Satiah:'satiah',Ilyra:'ilyra',Tiye:'tiye',Neferu:'neferu',Sitre:'sitre',Selene:'selene',Kiya:'kiya',Iset:'iset',Amani:'amani',Lian:'lian'};
+const ART=[[/Khaem/,'khaem'],[/Meryt$/,'meryt'],[/Wazir/,'ptahmose'],[/Jenderal/,'horemkar'],[/Pemanah/,'pemanah'],[/Prajurit/,'prajurit'],[/Pengawal|Penjaga/,'pengawal'],[/Wanita|Dayang|Penenun|Petani Mery/,'dayang'],[/Imam|Pendeta/,'hapu'],[/Pelayan|Roti/,'pelayan'],[/Juru Masak|Pemusik|Pedagang|Ibu Rumah/,'jamuan'],[/Kebun|Gembala/,'pembawaair'],[/Rempah/,'bendahara'],[/Tembikar|Emas/,'pemahat'],[/Nelayan|Petani Ta|Petani Kha/,'pekerja'],[/Pengawas/,'mandor'],[/Petani/,'petani'],[/Tut/,'khaem'],[/Nani/,'meryt']];
 const PICS={};function pic(n){if(!PICS[n]){PICS[n]=new Image();PICS[n].src=img('w_'+n)}return PICS[n]}
 const img=n=>(window.IMGS&&window.IMGS[n])||'img/'+n+'.webp';
 const TINT={1:[244,190,80],2:[80,150,190]},TINTED=new Map();

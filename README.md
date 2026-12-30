@@ -18,3 +18,5 @@ Sunting `cerita/naskah.md`, lalu jalankan `python3 game/build.py`.
 
 Gambar: `game/seni.js` menggambar dunia jelajah, `game/potong_gambar.py` memotong lembar aset menjadi gambar cerita dan sprite jalan.
 Urusan Negeri (`game/negeri.js`): dewan, harem dan selir baru, provinsi, pembangunan, perang, dan Jubileum hari ke-30; dibuka lewat tombol Negeri di dunia jelajah.
+
+Calon selir baru: Neferu, Sitre, Selene, Kiya, Iset, Amani, Lian (gambar di `assets/karakter/selir_<nama>_*.png`).

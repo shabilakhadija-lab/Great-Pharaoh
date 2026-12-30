@@ -85,3 +85,10 @@ for sheet, names, hs in [
     ('perang.png', [None, 'pemanah', None, None, None, None], [0, 70, 0, 0, 0, 0])]:
     for (nm, p) in potong(sheet, names).items():
         simpan(nm, p, hs[names.index(nm)])
+
+# ---- calon selir baru: lima ekspresi dan lima pose jalan ----
+for who in ['neferu', 'sitre', 'selene', 'kiya', 'iset', 'amani', 'lian']:
+    for nm, p in potong(f'selir_{who}_ekspresi.png', [f'{who}_{x}' for x in ['normal', 'charming', 'serious', 'thinking', 'surprised']]).items():
+        p.save(OUT/f'{nm}.webp', quality=88)
+    for nm, p in potong(f'selir_{who}_chibi.png', [f'{who}_{x}' for x in POSE]).items():
+        simpan(nm, p, 72)

@@ -60,8 +60,13 @@ const SELIR={
  Satiah:{umur:24,sifat:'Hangat dan berani. Ibu Putri Meryt.',suka:'keluarga',bonus:{tentara:1},ket:'menggalang dukungan prajurit: Tentara +1/hari'},
  Ilyra:{umur:23,sifat:'Tenang dan penuh rahasia. Putri dari negeri seberang.',suka:'kenangan',bonus:{emas:2},ket:'membuka jalur dagang negerinya: Emas +2/hari'},
  Tiye:{umur:24,sifat:'Lembut dan peduli rakyat. Ibu Pangeran Senu.',suka:'rakyat',bonus:{rakyat:1},ket:'merawat yang sakit: Rakyat +1/hari'},
- Neferu:{umur:22,sifat:'Dahulu dayang istana. Teliti dan setia.',suka:'keluarga',bonus:{dewa:1},ket:'mengurus sesaji istana: Dewa +1/hari',baru:'dayang',asal:'Putri juru tulis dari Memphis'},
- Sitre:{umur:21,sifat:'Ceria, pandai menjamu tamu negeri.',suka:'rakyat',bonus:{gandum:2},ket:'menjalin persahabatan lumbung: Gandum +2/hari',baru:'jamuan',asal:'Putri saudagar gandum dari Delta'}
+ Neferu:{umur:22,sifat:'Teliti dan setia. Terbiasa merawat arsip kuil.',suka:'keluarga',bonus:{dewa:1},ket:'mengurus sesaji istana: Dewa +1/hari',baru:1,asal:'Putri juru tulis dari Memphis'},
+ Sitre:{umur:21,sifat:'Ceria, pandai menjamu tamu negeri.',suka:'rakyat',bonus:{gandum:2},ket:'menjalin persahabatan lumbung: Gandum +2/hari',baru:1,asal:'Putri saudagar gandum dari Delta'},
+ Selene:{umur:23,sifat:'Sabar dan gemar membaca bintang.',suka:'kenangan',bonus:{dewa:1},ket:'membaca bintang bersama para imam: Dewa +1/hari',baru:1,asal:'Putri dari pulau di utara'},
+ Kiya:{umur:25,sifat:'Lugas dan berani. Mahir berkuda.',suka:'negara',bonus:{tentara:1},ket:'melatih penunggang kuda: Tentara +1/hari',baru:1,asal:'Putri kepala suku perbatasan'},
+ Iset:{umur:24,sifat:'Halus tutur katanya, cermat berhitung.',suka:'negara',bonus:{emas:2},ket:'mengawasi perbendaharaan: Emas +2/hari',baru:1,asal:'Putri bendahara dari Thebes'},
+ Amani:{umur:23,sifat:'Berwibawa dan dekat dengan rakyatnya.',suka:'rakyat',bonus:{rakyat:1},ket:'merekatkan hubungan dengan Nubia: Rakyat +1/hari',baru:1,asal:'Putri bangsawan dari Nubia'},
+ Lian:{umur:22,sifat:'Anggun. Pandai menenun dan meramu obat.',suka:'kenangan',bonus:{emas:1,rakyat:1},ket:'mengajarkan tenunan baru: Emas +1 dan Rakyat +1/hari',baru:1,asal:'Utusan dari negeri jauh di timur'}
 };
 const TOPIK={negara:'Bicarakan urusan negara',keluarga:'Tanyakan kabar keluarga',kenangan:'Ajak bercerita tentang masa lalunya',rakyat:'Bicarakan keadaan rakyat'};
 /* momen pada kedekatan 30, 60, 85: [judul, ucapan, pilihan:[teks, kedekatan, akibat]] */
@@ -83,37 +88,56 @@ const MOMEN={
   ['Setia','Sejak dahulu hamba hanya ingin berguna.',[['Jadikan ia pengurus sesaji',12,{dewa:8}],['Katakan ia sudah sangat berarti',10,{}]]]],
  Sitre:[['Jamuan Pertama','Bolehkah hamba menjamu para pedagang Delta?',[['Izinkan',10,{emas:6,gandum:-4}],['Lain waktu',0,{}]]],
   ['Lumbung Ayah','Ayah hamba bersedia meminjamkan gandum saat paceklik.',[['Terima dengan hormat',8,{gandum:14}],['Tolak agar tidak berutang',4,{istana:4}]]],
-  ['Tawa di Istana','Istana terlalu sunyi. Mari adakan malam musik.',[['Adakan untuk semua',12,{emas:-8,rakyat:6,istana:4}],['Cukup untuk keluarga',10,{}]]]]
+  ['Tawa di Istana','Istana terlalu sunyi. Mari adakan malam musik.',[['Adakan untuk semua',12,{emas:-8,rakyat:6,istana:4}],['Cukup untuk keluarga',10,{}]]]],
+ Selene:[['Langit Malam','Bintang di sini berbeda dari rumah hamba. Maukah Anda menamainya bersama?',[['Naik ke atap bersamanya',10,{}],['Panggil imam ahli bintang',4,{dewa:3}]]],
+  ['Pertanda','Hamba melihat tanda banjir Nil akan datang terlambat.',[['Siapkan cadangan gandum',10,{gandum:10,emas:-6}],['Tunggu pendapat para imam',0,{dewa:2}]]],
+  ['Pulang','Kapal dari negeri hamba merapat. Hamba memilih tetap di sini.',[['Kirim hadiah untuk keluarganya',12,{emas:-10,istana:6}],['Katakan istana ini rumahnya',10,{}]]]],
+ Kiya:[['Kuda Liar','Ada kuda yang tidak mau ditunggangi siapa pun. Izinkan hamba mencoba.',[['Izinkan dan temani',10,{tentara:3}],['Larang, terlalu berbahaya',-3,{}]]],
+  ['Suku Hamba','Kaum hamba meminta padang rumput untuk musim kering.',[['Berikan sebagian padang',10,{tentara:8,rakyat:-3}],['Tawarkan gandum sebagai ganti',6,{gandum:-10,rakyat:2}]]],
+  ['Di Sisi Paroh','Jika perang datang, hamba ingin berkuda di samping Anda.',[['Angkat ia sebagai pelatih pasukan',12,{tentara:8}],['Minta ia menjaga istana',6,{istana:6}]]]],
+ Iset:[['Angka yang Ganjil','Catatan perbendaharaan tidak cocok dengan isi gudang.',[['Periksa bersama',10,{emas:10}],['Serahkan pada Bendahara',0,{istana:2}]]],
+  ['Nama Keluarga','Ayah hamba dituduh menggelapkan emas. Hamba mohon diadili dengan jujur.',[['Buka sidang terbuka',8,{istana:8}],['Hentikan perkara diam-diam',12,{istana:-6}]]],
+  ['Timbangan','Hamba ingin takaran pasar diseragamkan.',[['Tetapkan takaran kerajaan',12,{rakyat:8,emas:4}],['Biarkan adat pasar',2,{}]]]],
+ Amani:[['Lagu Nubia','Hamba merindukan lagu-lagu dari selatan.',[['Undang pemusik Nubia',10,{emas:-5,rakyat:4}],['Minta ia menyanyi untuk Anda',8,{}]]],
+  ['Pekerja Tambang','Para pekerja tambang emas jatuh sakit karena terik.',[['Beri waktu istirahat dan air',12,{rakyat:8,emas:-8}],['Tambah mandor',-6,{emas:6}]]],
+  ['Jembatan Dua Negeri','Ayah hamba ingin bersumpah setia di hadapan Anda.',[['Sambut dengan upacara',12,{istana:6,emas:-6,tentara:5}],['Terima lewat utusan',4,{istana:2}]]]],
+ Lian:[['Teh Sore','Hamba membawa daun dari negeri hamba. Maukah Anda mencicipinya?',[['Minum bersamanya',10,{}],['Minta tabib mencicipi dulu',-2,{istana:2}]]],
+  ['Alat Tenun','Para penenun bisa belajar pola baru jika diberi alat.',[['Buatkan bengkel tenun',12,{emas:-10,rakyat:8}],['Ajarkan di istana saja',5,{istana:3}]]],
+  ['Surat ke Timur','Hamba ingin mengabari raja hamba bahwa Mesir memperlakukan hamba baik.',[['Sertakan utusan dagang',12,{emas:12}],['Biarkan surat pribadi',8,{}]]]]
 };
 const AMBANG=[30,60,85];
 const H=()=>{const n=N();if(!n.harem)n.harem={baru:[],rukun:70,sudah:{},kunjung:0,momen:{},lama:{}};return n.harem};
 const daftar=()=>['Nefret','Satiah','Ilyra','Tiye',...H().baru];
+const jatah=()=>daftar().length>6?3:2;
 const dekat=s=>S.aff[s]||0, ubahDekat=(s,d)=>S.aff[s]=lim(dekat(s)+d);
 const rukun=d=>{H().rukun=lim(H().rukun+d)};
-function temui(s,d,r){const h=H();h.sudah[s]=1;h.kunjung++;h.lama[s]=0;
+function temui(s,d,r){const h=H();h.kesan=h.kesan||{};h.kesan[s]=d>=10?'charming':'normal';h.sudah[s]=1;h.kunjung++;h.lama[s]=0;
  // selir yang sama ditemui terus menimbulkan iri
  if(h.terakhir===s){rukun(-6);pesan+=' Selir lain mulai iri.'}else rukun(2+(r||0));h.terakhir=s;ubahDekat(s,d)}
 function haremHariBaru(catat){
- const h=H();
- for(const s of daftar()){h.lama[s]=(h.lama[s]||0)+1;if(h.lama[s]>4){ubahDekat(s,-3);rukun(-1);if(h.lama[s]===5)catat(s+' merasa dilupakan.')}
-  if(dekat(s)>=60){const t=ubah(SELIR[s].bonus);if(t)catat(s+' membantu: '+t)}}
+ const h=H();let jauh=0;
+ for(const s of daftar()){h.lama[s]=(h.lama[s]||0)+1;if(h.lama[s]>4){ubahDekat(s,-3);if(jauh++<3)rukun(-1);if(h.lama[s]===5)catat(s+' merasa dilupakan.')}
+  }
+ // hanya empat selir terdekat yang membantu tiap hari, agar nilai negeri tidak cepat penuh
+ for(const s of daftar().filter(x=>dekat(x)>=60).sort((a,b)=>dekat(b)-dekat(a)).slice(0,4)){const t=ubah(SELIR[s].bonus);if(t)catat(s+' membantu: '+t)}
  if(h.rukun<30)catat('Harem berselisih. '+ubah({istana:-3}));
- h.sudah={};h.kunjung=0;
+ h.sudah={};h.kunjung=0;h.kesan={};
 }
-function potret(s,mood){const i=SELIR[s].baru;return gambarOrang(i||s.toLowerCase()+'_'+mood)}
+function potret(s,mood){return gambarOrang(s.toLowerCase()+'_'+mood)}
 function tabHarem(box){
  const h=H(),k=E('div','kartu');k.appendChild(E('b','','Keharmonisan harem '+h.rukun+(h.rukun<30?' — BERSELISIH':'')));k.appendChild(bar(h.rukun));
- k.appendChild(E('small','','Kunjungan hari ini '+h.kunjung+'/2. Menemui selir yang sama berturut-turut menimbulkan iri; lebih dari 4 hari tanpa kabar membuat mereka menjauh.'));box.appendChild(k);
+ k.appendChild(E('small','','Kunjungan hari ini '+h.kunjung+'/'+jatah()+'. Menemui selir yang sama berturut-turut menimbulkan iri; lebih dari 4 hari tanpa kabar membuat mereka menjauh. Bantuan harian datang dari paling banyak 4 selir terdekat.'));box.appendChild(k);
  const g=E('div','grid');
  for(const s of daftar()){const d=SELIR[s],c=E('div','kartu'),o=E('div','orang'),t=E('div'),a=dekat(s);t.style.flex='1';
-  o.appendChild(potret(s,a>=60?'charming':h.lama[s]>4?'thinking':'normal'));o.appendChild(t);c.appendChild(o);
+  const siap=(h.momen[s]||0)<3&&a>=AMBANG[h.momen[s]||0];
+  o.appendChild(potret(s,(h.kesan||{})[s]||(siap?'serious':h.lama[s]>4?'thinking':a>=60?'charming':'normal')));o.appendChild(t);c.appendChild(o);
   t.appendChild(E('b','',s+' · '+d.umur+' tahun'));t.appendChild(E('small','',d.sifat));t.appendChild(E('div','','Kedekatan '+a));t.appendChild(bar(a));
   t.appendChild(E('small','',(a>=60?'✔ ':'Pada kedekatan 60: ')+d.ket));
   const m=h.momen[s]||0;
   if(m<3&&a>=AMBANG[m]){const[judul,ucap,opsi]=MOMEN[s][m];c.appendChild(E('b','','♥ '+judul));c.appendChild(E('div','','“'+ucap+'”'));
    for(const[label,dk,fx]of opsi){const butuh=Object.fromEntries(Object.entries(fx).filter(e=>e[1]<0&&(e[0]==='emas'||e[0]==='gandum')).map(([x,y])=>[x,-y]));
     tombol(c,label,teks(fx),()=>{h.momen[s]=m+1;ubahDekat(s,dk);pesan=s+': '+label+'. '+ubah(fx)},0,!cukup(butuh))}}
-  else{const bisa=!h.sudah[s]&&h.kunjung<2;
+  else{const bisa=!h.sudah[s]&&h.kunjung<jatah();
    for(const[id,label]of Object.entries(TOPIK))tombol(c,label,'',()=>{const cocok=id===d.suka;pesan=cocok?s+' berbinar. Itu hal yang ia pedulikan.':s+' mendengarkan dengan sopan.';temui(s,cocok?10:4)},0,!bisa);
    tombol(c,'Jalan di taman','keharmonisan +2',()=>{pesan='Sore yang tenang bersama '+s+'.';temui(s,6,2)},0,!bisa);
    tombol(c,'Beri hadiah','Emas -8',()=>{pesan=s+' menerima hadiahmu.';ubah({emas:-8});temui(s,12,-3)},0,!bisa||val('emas')<8)}
@@ -124,9 +148,10 @@ function tabHarem(box){
  if(!calon.length){u.appendChild(E('div','','Tidak ada calon lain saat ini.'));return}
  u.appendChild(E('small','','Syarat: Istana 55, keharmonisan 50, Emas 25 untuk rumah tangganya. Selir lain akan merasa tersaingi.'));
  const boleh=val('istana')>=55&&h.rukun>=50&&val('emas')>=25;
- for(const s of calon){const d=SELIR[s],o=E('div','orang'),t=E('div');o.appendChild(potret(s,'normal'));o.appendChild(t);u.appendChild(o);
+ const cg=E('div','grid');u.appendChild(cg);
+ for(const s of calon){const d=SELIR[s],o=E('div','orang'),t=E('div');o.appendChild(potret(s,boleh?'charming':'normal'));o.appendChild(t);cg.appendChild(o);
   t.appendChild(E('b','',s+' · '+d.umur+' tahun'));t.appendChild(E('small','',d.asal+'. '+d.sifat));t.appendChild(E('small','',d.ket+' (pada kedekatan 60)'));
-  tombol(t,'Angkat '+s+' sebagai selir','',()=>{for(const x of daftar())ubahDekat(x,-8);h.baru.push(s);S.aff[s]=25;h.lama[s]=0;rukun(-15);pesan=s+' diangkat menjadi selir. '+ubah({emas:-25,istana:3,rakyat:2});n_lapor(pesan);sinkron()},0,!boleh)}
+  tombol(t,'Angkat '+s+' sebagai selir','',()=>{for(const x of daftar())ubahDekat(x,-8);h.baru.push(s);S.aff[s]=25;h.lama[s]=0;(h.kesan=h.kesan||{})[s]='surprised';rukun(-15);pesan=s+' diangkat menjadi selir. '+ubah({emas:-25,istana:3,rakyat:2});n_lapor(pesan);sinkron()},0,!boleh)}
 }
 const n_lapor=t=>N().laporan.unshift(t);
 
