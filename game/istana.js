@@ -189,8 +189,12 @@ function travel(id){if(id===S.map)return msg('Anda sudah berada di sana.');useMa
  else msg('Anda kembali ke istana.')}
 
 /* ---------- keadaan ---------- */
-const fresh=()=>({min:6*60,day:1,x:4,y:4,outfit:0,energi:80,kenyang:40,wibawa:50,done:{},aff:{},talk:{},bunga:0,map:'istana',deben:100,items:{},restu:50,decor:[]});
+const fresh=()=>({min:6*60,day:1,x:4,y:4,outfit:0,energi:80,kenyang:40,wibawa:50,done:{},aff:{},talk:{},bunga:0,map:'istana',deben:50,gandum:50,rakyat:50,tentara:50,items:{},restu:50,decor:[]});
 let S=fresh();try{S={...S,...JSON.parse(localStorage.getItem(KEY))}}catch(e){}
+const LINK={deben:'Emas',gandum:'Gandum',rakyat:'Rakyat',tentara:'Tentara',restu:'Dewa',wibawa:'Istana'},own={};
+for(const[k,stat]of Object.entries(LINK)){own[k]=S[k];Object.defineProperty(S,k,{enumerable:true,
+ get(){const st=window.GP.load();return st?st.v[stat]:own[k]},
+ set(v){v=Math.max(0,Math.min(100,v));const st=window.GP.load();if(!st){own[k]=v;return}st.v[stat]=v;try{localStorage.setItem('greatpharaoh-v1',JSON.stringify(st))}catch(e){}}})}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const me={x:S.x,y:S.y,px:S.x,py:S.y,p:[],flip:0,back:0};
 const AGENDA=[['bangun','Bangun pagi (ranjang)'],['mandi','Mandi (pemandian)'],['busana','Berpakaian (peti)'],['makan','Santap bersama (aula)'],['sidang','Sidang (singgasana)'],['teratai','Ke taman teratai'],['keluarga','Bicara dengan keluarga'],['balkon','Memandang Nil (balkon)'],['kota','Tinjau pasar kota']];
@@ -203,8 +207,8 @@ function dlg(title,text,opts){
  (opts||[['Tutup']]).forEach(([t,fn])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{d.hidden=true;fn&&fn();save();hud()};d.appendChild(b)});
  d.hidden=false;me.p=[];
 }
-function mark(k){if(!S.done[k]){S.done[k]=1;const left=AGENDA.filter(a=>!S.done[a[0]]).length;if(!left){S.wibawa=clamp(S.wibawa+10);msg('Semua agenda hari ini selesai. Wibawa +10')}}}
-function pass(m){S.min+=m;while(S.min>=1440){S.min-=1440;S.day++;S.done={};S.talk={};S.deben+=30}}
+function mark(k){if(!S.done[k]){S.done[k]=1;const left=AGENDA.filter(a=>!S.done[a[0]]).length;if(!left){S.wibawa=clamp(S.wibawa+10);msg('Semua agenda hari ini selesai. Istana +10')}}}
+function pass(m){S.min+=m;while(S.min>=1440){S.min-=1440;S.day++;S.done={};S.talk={};S.deben+=5}}
 
 const CASES=[
  ['Seorang nelayan mengadu perahunya disita pemungut pajak.',[['Kembalikan perahunya',8,'Nelayan itu bersujud penuh syukur.'],['Pajak tetap harus dibayar',-3,'Hukum ditegakkan, tetapi ia pulang menangis.']]],
@@ -220,20 +224,20 @@ const ACT={
  makan:{label:()=>'Santap hidangan',run(){if(S.kenyang>85)return msg('Anda masih kenyang.');pass(45);S.kenyang=clamp(S.kenyang+45);mark('makan');msg('Roti, ikan bakar, kurma, dan anggur tersaji.')}},
  sidang:{label:()=>'Duduk di singgasana',run(){dlg('Singgasana','Apa yang ingin Anda lakukan?',[
   ['Dengarkan aduan rakyat',()=>{if(phase()===3)return msg('Sidang sudah ditutup. Datang lagi saat terang.');const c=CASES[(S.day+Math.floor(S.min/90))%CASES.length];
-   setTimeout(()=>dlg('Aduan',c[0],c[1].map(([t,d,a])=>[t,()=>{pass(60);S.wibawa=clamp(S.wibawa+d);S.energi=clamp(S.energi-10);mark('sidang');msg(a+' Wibawa '+(d>0?'+':'')+d)}])))}],
+   setTimeout(()=>dlg('Aduan',c[0],c[1].map(([t,d,a])=>[t,()=>{pass(60);S.wibawa=clamp(S.wibawa+d);S.energi=clamp(S.energi-10);mark('sidang');msg(a+' Istana '+(d>0?'+':'')+d)}])))}],
   ['Mainkan cerita utama',()=>{hide();const o=load();start(o&&!o.done?o:fresh_story())}],['Nanti saja']])}},
  balkon:{label:()=>'Pandangi Sungai Nil',run(){pass(30);S.energi=clamp(S.energi+8);mark('balkon');msg(['Kabut pagi melayang di atas Nil.','Perahu pedagang melintas pelan.','Matahari terbenam mewarnai sungai keemasan.','Bintang memantul di air yang tenang.'][phase()])}},
  teratai:{label:()=>'Petik teratai',run(){pass(20);S.bunga++;mark('teratai');msg('Setangkai teratai biru. Bisa diberikan kepada keluarga ('+S.bunga+').')}}};
 Object.assign(ACT,{
  kota:{label:()=>'Keluar ke kota',run:()=>travel('kota')},
  pulang:{label:()=>'Masuk istana',run:()=>travel('istana')},
- perahu:{label:()=>'Berlayar di Nil',run(){if(phase()===3)return msg('Terlalu gelap untuk berlayar.');pass(90);S.energi=clamp(S.energi+10);S.wibawa=clamp(S.wibawa+2);msg('Layar terkembang. Ladang, kuil, dan burung air lewat perlahan. Wibawa +2')}},
+ perahu:{label:()=>'Berlayar di Nil',run(){if(phase()===3)return msg('Terlalu gelap untuk berlayar.');pass(90);S.energi=clamp(S.energi+10);S.wibawa=clamp(S.wibawa+2);msg('Layar terkembang. Ladang, kuil, dan burung air lewat perlahan. Istana +2')}},
  ikan:{label:()=>'Lihat tangkapan nelayan',run(){pass(15);msg(['Keranjang penuh ikan nila.','Nelayan memilah lele dan belanak.','Tangkapan hari ini sedikit.'][S.day%3])}},
  sumur:{label:()=>'Minum dari sumur',run(){pass(10);S.energi=clamp(S.energi+5);msg('Air sejuk. Warga berbagi cerita di tepi sumur.')}},
  roti:shop('Kedai roti',[['Roti madu',5]]),tembikar:shop('Kios tembikar',[['Kendi lukis',12]]),buah:shop('Kios buah',[['Delima',4],['Kurma',3]]),
  bunga:shop('Kios bunga',[['Rangkaian lili',8]]),mainan:shop('Kios mainan',[['Kuda kayu',10],['Boneka linen',9]]),rempah:shop('Kios rempah',[['Minyak wangi',20]]),
  permata:shop('Toko perhiasan',[['Gelang lapis',45],['Kalung emas',70]]),kain:shop('Kios kain',[['Selendang linen',25]])});
-const bless=(n,t)=>{S.restu=clamp(S.restu+n);msg(t+' Restu +'+n)};
+const bless=(n,t)=>{S.restu=clamp(S.restu+n);msg(t+' Dewa +'+n)};
 const once=(k,fn)=>{if(S.talk[k])return msg('Sudah dilakukan hari ini. Kembali besok.');S.talk[k]=1;fn()};
 const god=(k,label,t)=>({label:()=>label,run:()=>once(k,()=>{pass(20);bless(3,t)})});
 Object.assign(ACT,{
@@ -241,43 +245,53 @@ Object.assign(ACT,{
  osiris:god('osiris','Berdoa kepada Osiris','Anda mengenang ayahanda di hadapan Osiris.'),ra:god('ra','Hormati obelisk Ra','Cahaya Ra memantul dari puncak obelisk.'),horus:god('horus','Hormati obelisk Horus','Elang Horus, pelindung takhta.'),
  sucikan:{label:()=>'Menyucikan diri',run:()=>once('suci',()=>{pass(20);S.energi=clamp(S.energi+10);bless(2,'Air kolam suci menyejukkan.')})},
  sesaji:{label:()=>'Beri persembahan',run(){const give=(n,pay)=>{pay();pass(30);const f=S.day%3?n:n*2;S.wibawa=clamp(S.wibawa+2);bless(f,(S.day%3?'Para imam mengangkat persembahan.':'Persembahan festival disambut meriah!'))};
-  dlg('Meja persembahan','Persediaan Anda: '+S.deben+' deben.',[['Dupa · 5 deben',()=>S.deben<5?msg('Deben tidak cukup.'):give(4,()=>S.deben-=5)],['Persembahan besar · 30 deben',()=>S.deben<30?msg('Deben tidak cukup.'):give(12,()=>S.deben-=30)],
+  dlg('Meja persembahan','Persediaan Anda: '+S.deben+' emas.',[['Dupa · 5 emas',()=>S.deben<5?msg('Emas tidak cukup.'):give(4,()=>S.deben-=5)],['Persembahan besar · 30 emas',()=>S.deben<30?msg('Emas tidak cukup.'):give(12,()=>S.deben-=30)],
    ...Object.keys(S.items).map(k=>['Persembahkan '+k.toLowerCase(),()=>give(5,()=>{if(!--S.items[k])delete S.items[k]})]),['Nanti saja']])}},
  kurma:{label:()=>'Petik kurma',run:()=>once('kurma',()=>{pass(20);S.items.Kurma=(S.items.Kurma||0)+1;msg('Setandan kurma masuk ke tas.')})},
- saluran:{label:()=>'Periksa saluran air',run(){if(S.talk.saluran)return msg('Saluran sudah diperbaiki hari ini.');dlg('Saluran irigasi','Lumpur mulai menyumbat alirannya.',[['Perintahkan pengerukan · 10 deben',()=>{if(S.deben<10)return msg('Deben tidak cukup.');S.deben-=10;S.talk.saluran=1;pass(60);S.wibawa=clamp(S.wibawa+3);msg('Air mengalir lancar. Panen hari ini lebih besar. Wibawa +3')}],['Biarkan dulu']])}}});
+ saluran:{label:()=>'Periksa saluran air',run(){if(S.talk.saluran)return msg('Saluran sudah diperbaiki hari ini.');dlg('Saluran irigasi','Lumpur mulai menyumbat alirannya.',[['Perintahkan pengerukan · 10 emas',()=>{if(S.deben<10)return msg('Emas tidak cukup.');S.deben-=10;S.talk.saluran=1;pass(60);S.wibawa=clamp(S.wibawa+3);msg('Air mengalir lancar. Panen hari ini lebih besar. Istana +3, Tentara +2')}],['Biarkan dulu']])}}});
 for(const[k,n]of[['gandum','gandum'],['jelai','jelai'],['rami','rami'],['sayur','sayur']])ACT[k]={
  label:()=>['Lihat ladang tergenang','Ikut menabur benih '+n,'Panen '+n][season()],
  run(){if(season()===0)return msg('Banjir membawa lumpur subur. Belum bisa ditanami.');once(k+season(),()=>{pass(60);S.energi=clamp(S.energi-10);
-  if(season()===1){S.wibawa=clamp(S.wibawa+2);msg('Petani bersorak melihat Paroh menabur benih. Wibawa +2')}else{const d=S.talk.saluran?30:20;S.deben+=d;S.wibawa=clamp(S.wibawa+1);msg('Panen '+n+' masuk lumbung. +'+d+' deben, Wibawa +1')}})}};
+  if(season()===1){S.wibawa=clamp(S.wibawa+2);msg('Petani bersorak melihat Paroh menabur benih. Istana +2')}else{const d=S.talk.saluran?30:20;S.gandum+=d/2;S.wibawa=clamp(S.wibawa+1);msg('Panen '+n+' masuk lumbung. Gandum +'+d/2+', Istana +1')}})}};
 Object.assign(ACT,{
- latihan:{label:()=>'Saksikan latihan',run(){if(phase()===3)return msg('Prajurit sedang beristirahat.');once('latih',()=>{pass(60);S.wibawa=clamp(S.wibawa+3);msg('Barisan bergerak serempak. Semangat pasukan naik. Wibawa +3')})}},
+ latihan:{label:()=>'Saksikan latihan',run(){if(phase()===3)return msg('Prajurit sedang beristirahat.');once('latih',()=>{pass(60);S.wibawa=clamp(S.wibawa+3);S.tentara+=2;msg('Barisan bergerak serempak. Semangat pasukan naik. Istana +3')})}},
  panah:{label:()=>'Memanah',run(){pass(10);S.energi=clamp(S.energi-3);arrows.push({x:me.px,y:me.py,t:0,tx:21+Math.floor(Math.random()*3)*1,ty:5});const r=Math.random();msg(r<.2?'Tepat di tengah! Pasukan bersorak.':r<.7?'Anak panah mengenai sasaran.':'Meleset tipis. Coba lagi.')}},
  kereta:{label:()=>me.ride?'Turun dari kereta':'Naik kereta perang',run(){me.ride=me.ride?0:1;msg(me.ride?'Kuda meringkik. Ketuk tanah untuk melaju.':'Anda turun dari kereta.')}},
  rehat:{label:()=>'Beristirahat',run(){pass(120);S.energi=clamp(S.energi+25);msg(queen()?'Permaisuri '+queen()+' menyiapkan minuman hangat.':'Kamar ini terasa sunyi tanpa permaisuri.')}},
  mainan_anak:{label:()=>'Bermain dengan anak-anak',run:()=>once('main',()=>{pass(45);S.energi=clamp(S.energi-8);['Pangeran Khaem','Putri Meryt'].forEach(n=>S.aff[n]=clamp((S.aff[n]||0)+8));mark('keluarga');msg('Tawa anak-anak memenuhi ruangan. Kedekatan Khaem dan Meryt +8')})},
- keluarga:{label:()=>'Santap bersama keluarga',run:()=>once('jamuan',()=>{pass(60);S.kenyang=clamp(S.kenyang+40);S.wibawa=clamp(S.wibawa+2);mark('makan');mark('keluarga');msg('Keluarga kerajaan berkumpul di satu meja. Wibawa +2')})}});
+ keluarga:{label:()=>'Santap bersama keluarga',run:()=>once('jamuan',()=>{pass(60);S.kenyang=clamp(S.kenyang+40);S.wibawa=clamp(S.wibawa+2);mark('makan');mark('keluarga');msg('Keluarga kerajaan berkumpul di satu meja. Istana +2')})}});
 /* ---------- dekorasi (istana) ---------- */
-const CATALOG=[['couch','Sofa',25,2,1],['chair','Kursi',10,1,1],['table','Meja',15,1,1],['carpet','Karpet',20,3,2],['god','Patung emas',50,1,1],['statue','Patung Anubis',40,1,1],['pot','Tanaman',8,1,1],['flower','Bunga',10,1,1],['lamp','Pelita',12,1,1],['jar','Guci',8,1,1],['chest','Peti',15,1,1],['offer','Meja hidangan',18,2,1],['incense','Dupa',9,1,1]];
+const CATALOG=[['couch','Sofa',25,2,1],['chair','Kursi',10,1,1],['table','Meja',15,1,1],['carpet','Karpet',20,3,2],['god','Patung emas',50,1,1],['statue','Patung Anubis',40,1,1],['pot','Tanaman',8,1,1],['flower','Bunga',10,1,1],['lamp','Pelita',12,1,1],['jar','Guci',8,1,1],['chest','Peti',15,1,1],['offer','Meja hidangan',18,2,1],['incense','Dupa',9,1,1],['lukisan','Lukisan Nil (dinding)',15,1,1],['panji','Panji (dinding)',12,1,1],['mata','Mata Horus (dinding)',20,1,1],['obor','Obor (dinding)',8,1,1]];
+const HANG=['lukisan','panji','mata','obor'],hung=(x,y)=>S.map==='istana'&&S.decor.find(d=>HANG.includes(d.t)&&d.x===x&&d.y===y);
+function wallAt(x,y){return[[0,0],[1,1],[1,0],[0,1],[2,2],[2,1],[1,2]].map(([a,b])=>[x+a,y+b]).find(([a,b])=>wall.has(a+','+b))}
+function hang(d,x,y){const along=wall.has((x+1)+','+y),A=along?iso(x,y+1):iso(x+1,y+1),B=along?iso(x+1,y+1):iso(x+1,y);
+ const at=(u,h)=>[A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u-h],quad=(u,v,h,i,c)=>poly([at(u,h),at(v,h),at(v,i),at(u,i)],c);
+ if(d.t==='lukisan'){quad(.08,.92,4,19,GOLD);quad(.16,.84,6,17,'#e9d29a');quad(.16,.84,6,10,'#2f7fa8');quad(.42,.58,11,15,'#b23a34')}
+ else if(d.t==='panji'){quad(.25,.75,3,22,'#9b2d30');quad(.25,.75,19,22,GOLD);quad(.4,.6,8,15,GOLD)}
+ else if(d.t==='mata'){quad(.12,.88,5,18,LAPIS);quad(.24,.76,10,14,'#f4ecd8');quad(.43,.57,10,14,INK);quad(.2,.8,15,16,GOLD);quad(.5,.62,6,10,GOLD)}
+ else{quad(.44,.56,4,15,'#6b431d');const[a,b]=at(.5,18);oval(a,b,3,4+Math.sin(t*9+x)*1,'#ff9a2e');oval(a,b+1,1,2,'#ffe07a')}}
 const BASE_OBJ=MAPS.istana.OBJ;
 const asObj=d=>{const c=CATALOG.find(c=>c[0]===d.t),o=[d.t,d.x,d.y,d.r?c[4]:c[3],d.r?c[3]:c[4]];o.decor=d;return o};
-function applyDecor(){MAPS.istana.OBJ=[...BASE_OBJ,...S.decor.map(asObj)];if(S.map==='istana'){OBJ=MAPS.istana.OBJ;buildSolid()}}
+function applyDecor(){MAPS.istana.OBJ=[...BASE_OBJ,...S.decor.filter(d=>!HANG.includes(d.t)).map(asObj)];if(S.map==='istana'){OBJ=MAPS.istana.OBJ;buildSolid()}}
 let deco=null; // {pick,r}
 function reachableAll(){const seen=new Set([me.x+','+me.y]),que=[[me.x,me.y]];while(que.length){const[x,y]=que.shift();for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const k=(x+dx)+','+(y+dy);if(free(x+dx,y+dy)&&!seen.has(k)){seen.add(k);que.push([x+dx,y+dy])}}}
  for(let x=0;x<N;x++)for(let y=0;y<N;y++)if(free(x,y)&&!seen.has(x+','+y))return false;return true}
 function place(x,y){
+ if(HANG.includes(deco.pick)||(deco.pick==='hapus'&&!S.decor.some(d=>{const o=asObj(d);return x>=o[1]&&x<o[1]+o[3]&&y>=o[2]&&y<o[2]+o[4]}))){const w=wallAt(x,y);if(w)[x,y]=w}
+ if(HANG.includes(deco.pick)){const c=CATALOG.find(c=>c[0]===deco.pick);if(!wall.has(x+','+y))return msg('Ketuk dinding untuk menggantungnya.');if(hung(x,y))return msg('Dinding itu sudah berhias.');if(S.deben<c[2])return msg('Emas tidak cukup.');S.decor.push({t:c[0],x,y,r:0});S.deben-=c[2];save();return msg(c[1]+' dipasang. -'+c[2]+' emas')}
  if(deco.pick==='hapus'){const i=S.decor.findIndex(d=>{const o=asObj(d);return x>=o[1]&&x<o[1]+o[3]&&y>=o[2]&&y<o[2]+o[4]});if(i<0)return msg('Tidak ada dekorasimu di situ.');
-  const c=CATALOG.find(c=>c[0]===S.decor[i].t);S.decor.splice(i,1);S.deben+=c[2];applyDecor();save();return msg(c[1]+' disimpan kembali. +'+c[2]+' deben')}
- const c=CATALOG.find(c=>c[0]===deco.pick);if(!c)return msg('Pilih benda dulu.');if(S.deben<c[2])return msg('Deben tidak cukup.');
+  const c=CATALOG.find(c=>c[0]===S.decor[i].t);S.decor.splice(i,1);S.deben+=c[2];applyDecor();save();return msg(c[1]+' disimpan kembali. +'+c[2]+' emas')}
+ const c=CATALOG.find(c=>c[0]===deco.pick);if(!c)return msg('Pilih benda dulu.');if(S.deben<c[2])return msg('Emas tidak cukup.');
  const d={t:c[0],x,y,r:deco.r},o=asObj(d),cells=[];for(let i=0;i<o[3];i++)for(let j=0;j<o[4];j++)cells.push([x+i,y+j]);
  const busy=(a,b)=>!free(a,b)||DOORS.has(a+','+b)||(a===me.x&&b===me.y)||NPC.some(n=>n.at.some(p=>p[0]===a&&p[1]===b))||S.decor.some(e=>{const q=asObj(e);return a>=q[1]&&a<q[1]+q[3]&&b>=q[2]&&b<q[2]+q[4]});
  if(cells.some(([a,b])=>busy(a,b)))return msg('Tidak bisa diletakkan di situ.');
  S.decor.push(d);applyDecor();if(!reachableAll()){S.decor.pop();applyDecor();return msg('Itu akan menutup jalan.')}
- S.deben-=c[2];save();msg(c[1]+' dipasang. -'+c[2]+' deben')}
+ S.deben-=c[2];save();msg(c[1]+' dipasang. -'+c[2]+' emas')}
 function shelf(){const el=q('#isShop');el.innerHTML='';const add=(txt,on,fn)=>{const b=document.createElement('button');b.textContent=txt;if(on)b.className='on';b.onclick=()=>{fn();if(deco)shelf()};el.appendChild(b)};
  add('Selesai',0,decorOff);add('Putar'+(deco.r?' ⟳':''),deco.r,()=>deco.r^=1);add('Ambil',deco.pick==='hapus',()=>deco.pick='hapus');add('Jalan',deco.pick==='jalan',()=>deco.pick='jalan');
  CATALOG.forEach(c=>add(c[1]+' · '+c[2],deco.pick===c[0],()=>deco.pick=c[0]));el.hidden=false}
 function decorOff(){deco=null;q('#isShop').hidden=true}
-function shop(title,goods){return{label:()=>title,run(){dlg(title,'Persediaan Anda: '+S.deben+' deben.',[...goods.map(([n,h])=>[n+' · '+h+' deben',()=>{if(S.deben<h)return msg('Deben tidak cukup.');S.deben-=h;S.items[n]=(S.items[n]||0)+1;pass(10);msg(n+' masuk ke tas.')}]),['Tidak jadi']])}}}
+function shop(title,goods){return{label:()=>title,run(){dlg(title,'Persediaan Anda: '+S.deben+' emas.',[...goods.map(([n,h])=>[n+' · '+h+' emas',()=>{if(S.deben<h)return msg('Emas tidak cukup.');S.deben-=h;S.items[n]=(S.items[n]||0)+1;pass(10);msg(n+' masuk ke tas.')}]),['Tidak jadi']])}}}
 const fresh_story=()=>window.GP.fresh(),load=()=>window.GP.load(),start=s=>window.GP.start(s);
 
 function talk(n){
@@ -411,7 +425,7 @@ function update(dt){
 }
 function hud(){
  const h=String(Math.floor(S.min/60)).padStart(2,'0'),m=String(Math.floor(S.min%60/10)*10).padStart(2,'0');
- const c=`Hari ${S.day} · ${h}.${m} ${PH[phase()]} · ${SEASON[Math.floor((S.day-1)/3)%3]}`,s=`Tenaga ${Math.round(S.energi)} · Kenyang ${Math.round(S.kenyang)} · Wibawa ${S.wibawa} · Restu ${S.restu} · ${S.deben} deben`;
+ const c=`Hari ${S.day} · ${h}.${m} ${PH[phase()]} · ${SEASON[Math.floor((S.day-1)/3)%3]}`,s=`Tenaga ${Math.round(S.energi)} · Kenyang ${Math.round(S.kenyang)} · Emas ${S.deben} · Gandum ${S.gandum} · Rakyat ${S.rakyat} · Tentara ${S.tentara} · Dewa ${S.restu} · Istana ${S.wibawa}`;
  if(q('#isClock').textContent!==c)q('#isClock').textContent=c;if(q('#isStat').textContent!==s)q('#isStat').textContent=s;
 }
 const onScreen=(x,y)=>{const[a,b]=iso(x+.5,y+.5);return a>-80&&a<W+80&&b>-60&&b<H+90};
@@ -424,7 +438,7 @@ function render(moving){
  OBJ.forEach(o=>{if(!['carpet','water','canal','field'].includes(o[0])&&onScreen(o[1],o[2]))list.push([o[1]+o[2]+(o[3]+o[4])/2-1,()=>DRAW[o[0]](o[1],o[2],o)])});
  wall.forEach(k=>{const[x,y]=k.split(',').map(Number);if(!onScreen(x,y))return;list.push([x+y,()=>{
   // dinding di depan Paroh dibuat rendah agar tidak menutupi
-  const low=x+y>me.px+me.py&&Math.abs((x-y)-(me.px-me.py))<5,h=low?7:26;box(x,y,1,1,h,'#f0ddb0','#b9985f','#d0b074');if(!low){box(x,y,1,1,3,'#2f9c95','#227a74','#27877f',18);box(x,y,1,1,2,'#9b2d30','#7a2226','#8a272b',14)}}])});
+  const wd=hung(x,y),low=!wd&&x+y>me.px+me.py&&Math.abs((x-y)-(me.px-me.py))<5,h=low?7:26;box(x,y,1,1,h,'#f0ddb0','#b9985f','#d0b074');if(!low){box(x,y,1,1,3,'#2f9c95','#227a74','#27877f',18);box(x,y,1,1,2,'#9b2d30','#7a2226','#8a272b',14)}if(wd)hang(wd,x,y)}])});
  beasts.forEach(a=>{if(onScreen(Math.round(a.px),Math.round(a.py)))list.push([a.px+a.py+.05,()=>animal(a)])});
  NPC.forEach(n=>{if(onScreen(Math.round(n.px),Math.round(n.py)))list.push([n.px+n.py+.1,()=>actor(n,n.look,n.moving)])});
  list.push([me.px+me.py+.15,()=>me.ride?ride(moving):actor(me,OUTFITS[S.outfit][1],moving)]);

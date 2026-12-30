@@ -160,7 +160,7 @@ function step(){
  else if(node.t==='scene'){setScene(node.x);S.q.push({w:'',x:'— '+node.x+' —'});step()}
  else if(node.t==='chapter'){
   if(/Bab 5/i.test(node.x)&&S.flag.kanal){S.flag.kanal=0;fx([['Gandum',25]]);S.q.push({w:'',x:'Kanal yang digali bersama rakyat mulai mengairi ladang. Lumbung kembali terisi.'})}
-  if(/Bab 4/i.test(node.x)&&S.flag.paksa){fx([['Rakyat',-10]]);S.q.push({w:'',x:'Kabar buruk dari lokasi makam: para pekerja yang dipaksa siang malam akhirnya memberontak.'})}
+  if(/Bab 4/i.test(node.x)&&S.flag.paksa){fx([['Rakyat',-15]]);S.q.push({w:'',x:'Kabar buruk dari lokasi makam: para pekerja yang dipaksa siang malam akhirnya memberontak.'})}
   S.cur={w:'',x:node.x};save();
   layer(`<div class="title" style="font-size:30px">${node.x.replace(':','<br>')}</div><button class="px btn" id="go">Lanjut</button>`);
   $('#go').onclick=()=>{close();step()};
@@ -207,7 +207,7 @@ function timeSkip(k){
  $('#go').onclick=()=>ending(k);
 }
 function ending(k){
- S.done=true;save();clearTimeout(autoT);
+ S.done=true;S.end=k;save();clearTimeout(autoT);
  const e=STORY.endings[k], v=S.v;
  const t=[['Yang Adil',v.Rakyat],['Sang Penakluk',v.Tentara],['Kekasih Para Dewa',v.Dewa],['Sang Pembangun',Math.max(v.Emas,v.Gandum)]].sort((a,b)=>b[1]-a[1])[0][0];
  const l=layer(`<div class="sub">Akhir cerita</div><div class="title" style="font-size:28px">${e.n}</div><div class="px card">${e.p.map(p=>`<p>${p}</p>`).join('')}</div>${k<5?`<div class="sub">Gelarmu:<br><b style="color:#ffd978;font-size:24px">${t}</b></div>`:''}<div class="px card">${STORY.closing.map(p=>`<p>${p}</p>`).join('')}</div><button class="px btn" id="go">Main lagi</button>`);
@@ -216,7 +216,7 @@ function ending(k){
 }
 function start(state){
  S=state;log=[];$('#toast').innerHTML='';$('#chars').innerHTML='';close();paintBg();hud();$('#text').textContent='';$('#name').classList.add('hide');
- if(S.done){ending(lose()?5:S.queen??4);return}
+ if(S.done){ending(S.end??(lose()?5:S.queen??4));return}
  if(S.cur&&N[S.i]?.t!=='choice'&&N[S.i]?.t!=='final')print(S.cur); else step();
 }
 function title(){
