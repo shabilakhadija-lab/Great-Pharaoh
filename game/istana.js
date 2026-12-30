@@ -5,7 +5,7 @@ const app=document.getElementById('app');
 const root=document.createElement('div');root.id='istana';root.style.display='none';
 root.innerHTML=`<canvas width="${W*2}" height="${H*2}"></canvas>
 <div class="is-top"><div class="is-chip" id="isClock"></div><div class="is-chip" id="isStat"></div><div class="is-chip" id="isRoom"></div></div>
-<div class="is-btns"><button id="isDecor">Hias</button><button id="isMap">Peta</button><button id="isBag">Tas</button><button id="isAgenda">Agenda</button><button id="isWait">Lewati waktu</button><button id="isExit">Judul</button></div>
+<div class="is-btns"><button id="isState">Negeri</button><button id="isDecor">Hias</button><button id="isMap">Peta</button><button id="isBag">Tas</button><button id="isAgenda">Agenda</button><button id="isWait">Lewati waktu</button><button id="isExit">Judul</button></div>
 <button id="isAct" class="px" hidden></button><div id="isMsg" hidden></div><div id="isDlg" class="px" hidden></div><div id="isShop" hidden></div>`;
 app.appendChild(root);
 const css=document.createElement('style');css.textContent=`
@@ -208,7 +208,7 @@ function dlg(title,text,opts){
  d.hidden=false;me.p=[];
 }
 function mark(k){if(!S.done[k]){S.done[k]=1;const left=AGENDA.filter(a=>!S.done[a[0]]).length;if(!left){S.wibawa=clamp(S.wibawa+10);msg('Semua agenda hari ini selesai. Istana +10')}}}
-function pass(m){S.min+=m;while(S.min>=1440){S.min-=1440;S.day++;S.done={};S.talk={};S.deben+=5}}
+function pass(m){S.min+=m;while(S.min>=1440){S.min-=1440;S.day++;S.done={};S.talk={};negeri&&negeri.hariBaru()}}
 
 const CASES=[
  ['Seorang nelayan mengadu perahunya disita pemungut pajak.',[['Kembalikan perahunya',8,'Nelayan itu bersujud penuh syukur.'],['Pajak tetap harus dibayar',-3,'Hukum ditegakkan, tetapi ia pulang menangis.']]],
@@ -373,7 +373,7 @@ const DRAW={
  statue(x,y){box(x+.1,y+.1,.8,.8,9,'#b8ab8a','#857a5f','#9d916f');box(x+.3,y+.3,.4,.4,22,'#4a4f5a','#2e323a','#3c404a',9);const[a,b]=iso(x+.5,y+.5);R(a-4,b-40,8,8,'#3c404a');R(a-4,b-44,2,5,'#3c404a');R(a+2,b-44,2,5,'#3c404a');R(a-4,b-30,8,2,GOLD)}
 };
 function wheel(a,b){g.strokeStyle='#5a3410';g.lineWidth=2;g.beginPath();g.ellipse(a,b,7,8,0,0,7);g.stroke();for(let i=0;i<4;i++){const u=i*.8+(me.ride&&me.p.length?t*10:0);g.beginPath();g.moveTo(a-Math.cos(u)*7,b-Math.sin(u)*8);g.lineTo(a+Math.cos(u)*7,b+Math.sin(u)*8);g.stroke()}}
-const arrows=[],prints=[];
+const arrows=[],prints=[];let negeri=null;
 function ride(moving){const[x,y]=iso(me.px+.5,me.py+.5),d=me.flip?-1:1;g.save();g.translate(Math.round(x+d*24),Math.round(y));
  animalBody('horse',d,moving);g.restore();figure(me,x,y-8,false,1);R(x-11,y-15,22,11,GOLD);R(x-11,y-15,22,2,'#b23a34');wheel(x,y-6);R(x+d*10,y-12,d*10,1,'#6b431d')}
 /* sprite pixel dari chibi: Paroh dan selir punya pose jalan, lainnya satu pose */
@@ -420,7 +420,8 @@ const EVENTS=['Seorang pelayan menjatuhkan vas di koridor.','Pedagang membawa ba
 const dust=Array.from({length:40},()=>[Math.random()*W,Math.random()*H,Math.random()]);
 function update(dt){
  t+=dt;
- if(q('#isDlg').hidden){pass(dt*3);nextEvent-=dt;if(nextEvent<0){nextEvent=35+Math.random()*30;const i=Math.floor(Math.random()*EVENTS.length);msg(({latihan:['Seorang prajurit muda memenangkan adu gulat.','Kuda baru tiba di istal.','Pengintai melapor: gurun tenang.','Genderang latihan bertalu.','Roda kereta patah, tukang segera datang.','Badai pasir mendekati kota!'],keluarga:['Meryt tertawa mengejar kucing.','Khaem berlatih pedang kayu.','Tangisan Senu terdengar sebentar lalu reda.','Dayang membawa buah segar.','Harum teratai memenuhi halaman.','Badai pasir mendekati kota!'],kota:CITY_EVENTS,kuil:['Imam meminta audiensi.','Nyanyian pujian menggema di balairung.','Peziarah dari provinsi jauh tiba.','Asap dupa membubung dari ruang suci.','Seekor kucing suci tidur di meja altar.','Badai pasir mendekati kota!'],ladang:['Kawanan bangau mendarat di ladang.','Keledai pengangkut karung mogok di jalan.','Petani menemukan jejak kuda nil di tepi sungai.','Angin utara membawa kesejukan.','Anak sapi baru lahir pagi ini.','Badai pasir mendekati kota!']}[S.map]||EVENTS)[i]);if(i===5)storm=12}}
+ const sb=q('#isState'),sl=negeri.adaPerkara()?'Negeri ❗':'Negeri';if(sb.textContent!==sl)sb.textContent=sl;
+ if(q('#isDlg').hidden&&!negeri.terbuka()){pass(dt*3);nextEvent-=dt;if(nextEvent<0){nextEvent=35+Math.random()*30;const i=Math.floor(Math.random()*EVENTS.length);msg(({latihan:['Seorang prajurit muda memenangkan adu gulat.','Kuda baru tiba di istal.','Pengintai melapor: gurun tenang.','Genderang latihan bertalu.','Roda kereta patah, tukang segera datang.','Badai pasir mendekati kota!'],keluarga:['Meryt tertawa mengejar kucing.','Khaem berlatih pedang kayu.','Tangisan Senu terdengar sebentar lalu reda.','Dayang membawa buah segar.','Harum teratai memenuhi halaman.','Badai pasir mendekati kota!'],kota:CITY_EVENTS,kuil:['Imam meminta audiensi.','Nyanyian pujian menggema di balairung.','Peziarah dari provinsi jauh tiba.','Asap dupa membubung dari ruang suci.','Seekor kucing suci tidur di meja altar.','Badai pasir mendekati kota!'],ladang:['Kawanan bangau mendarat di ladang.','Keledai pengangkut karung mogok di jalan.','Petani menemukan jejak kuda nil di tepi sungai.','Angin utara membawa kesejukan.','Anak sapi baru lahir pagi ini.','Badai pasir mendekati kota!']}[S.map]||EVENTS)[i]);if(i===5)storm=12}}
  storm=Math.max(0,storm-dt);rain=Math.max(0,rain-dt);
  if(!rain&&!storm&&q('#isDlg').hidden&&Math.random()<dt/240){rain=25;msg('Hujan turun, kejadian langka di Mesir.')}
  for(let i=arrows.length;i--;)if((arrows[i].t+=dt*2)>1)arrows.splice(i,1);
@@ -485,22 +486,24 @@ function render(moving){
 let raf,last=0,shown=false;
 function frame(ts){if(!shown)return;const dt=Math.min(.05,(ts-last)/1000||0);last=ts;render(update(dt));raf=requestAnimationFrame(frame)}
 function show(){shown=true;root.style.display='';last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);msg('Ketuk lantai untuk berjalan. Dekati orang atau benda untuk berinteraksi.')}
-function hide(){decorOff();shown=false;cancelAnimationFrame(raf);root.style.display='none';S.x=me.x;S.y=me.y;save()}
+function hide(){negeri.tutup();decorOff();shown=false;cancelAnimationFrame(raf);root.style.display='none';S.x=me.x;S.y=me.y;save()}
 function goTo(x,y){if(deco&&deco.pick!=='jalan')return place(x,y);if(q('#isDlg').hidden)me.p=path(me.x,me.y,x,y)}
 cv.addEventListener('pointerdown',e=>{const b=cv.getBoundingClientRect(),sx=(e.clientX-b.left)*W/b.width+camx,sy=(e.clientY-b.top)*H/b.height+camy;
  goTo(Math.floor(sx/TW+sy/TH),Math.floor(sy/TH-sx/TW))});
 const act=()=>{if(near&&q('#isDlg').hidden){near.npc?talk(near.npc):ACT[near.act].run();save();hud()}};
 q('#isAct').onclick=act;
-document.addEventListener('keydown',e=>{if(!shown)return;const d={ArrowUp:[-1,-1],ArrowDown:[1,1],ArrowLeft:[-1,1],ArrowRight:[1,-1]}[e.key];if(d){e.preventDefault();goTo(me.x+d[0]*2,me.y+d[1]*2)}if(e.key===' '){e.preventDefault();act()}});
+document.addEventListener('keydown',e=>{if(!shown||negeri.terbuka())return;const d={ArrowUp:[-1,-1],ArrowDown:[1,1],ArrowLeft:[-1,1],ArrowRight:[1,-1]}[e.key];if(d){e.preventDefault();goTo(me.x+d[0]*2,me.y+d[1]*2)}if(e.key===' '){e.preventDefault();act()}});
 q('#isAgenda').onclick=()=>dlg('Agenda hari ini',AGENDA.map(([k,n])=>(S.done[k]?'✔ ':'◻ ')+n).join('\n'));
 q('#isDlg').style.whiteSpace='pre-line';
 q('#isMap').onclick=()=>dlg('Peta','Pergi ke mana?',[['Istana',()=>travel('istana')],['Kota dan pasar',()=>travel('kota')],['Kuil',()=>travel('kuil')],['Ladang',()=>travel('ladang')],['Lapangan latihan',()=>travel('latihan')],['Paviliun keluarga',()=>travel('keluarga')],['Tetap di sini']]);
 q('#isBag').onclick=()=>dlg('Tas',[...Object.entries(S.items).map(([k,v])=>k+' × '+v),...(S.bunga?['Teratai biru × '+S.bunga]:[])].join('\n')||'Tas masih kosong. Belanja di pasar kota.');
+negeri=window.Negeri({root,S,save,msg,hud});
+q('#isState').onclick=()=>{if(negeri.terbuka())return negeri.tutup();decorOff();q('#isDlg').hidden=true;me.p=[];negeri.buka()};
 q('#isDecor').onclick=()=>{if(deco)return decorOff();deco={pick:'jalan',r:0};shelf();msg('Pilih benda, lalu ketuk lantai. Ambil: simpan lagi dan uangnya kembali.')};
 q('#isWait').onclick=()=>{pass(180);S.kenyang=clamp(S.kenyang-10);save();msg('Tiga jam berlalu.')};
 q('#isExit').onclick=()=>{hide();window.GP.title()};
 setInterval(()=>{if(shown){S.x=me.x;S.y=me.y;save()}},5000);
 applyDecor();
 if(S.map!=='istana'&&MAPS[S.map])useMap(S.map);else S.map='istana';
-window.Istana={show,hide,_:{place:(x,y,t,r)=>{deco={pick:t,r:r||0};place(x,y);deco=null},reachableAll,me,get NPC(){return NPC},get OBJ(){return OBJ},travel,ACT,get S(){return S},goTo,act,get near(){return near}}};
+window.Istana={show,hide,_:{get negeri(){return negeri},pass,place:(x,y,t,r)=>{deco={pick:t,r:r||0};place(x,y);deco=null},reachableAll,me,get NPC(){return NPC},get OBJ(){return OBJ},travel,ACT,get S(){return S},goTo,act,get near(){return near}}};
 })();

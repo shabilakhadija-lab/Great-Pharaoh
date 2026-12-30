@@ -17,3 +17,4 @@ Sunting `cerita/naskah.md`, lalu jalankan `python3 game/build.py`.
 - `assets/` - gambar asli (`karakter/`, `benda/`, `latar/`)
 
 Gambar: `game/seni.js` menggambar dunia jelajah, `game/potong_gambar.py` memotong lembar aset menjadi gambar cerita dan sprite jalan.
+Urusan Negeri (`game/negeri.js`): dewan, provinsi, pembangunan, perang, dan Jubileum hari ke-30; dibuka lewat tombol Negeri di dunia jelajah.
