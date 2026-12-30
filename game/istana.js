@@ -497,7 +497,7 @@ q('#isAgenda').onclick=()=>dlg('Agenda hari ini',AGENDA.map(([k,n])=>(S.done[k]?
 q('#isDlg').style.whiteSpace='pre-line';
 q('#isMap').onclick=()=>dlg('Peta','Pergi ke mana?',[['Istana',()=>travel('istana')],['Kota dan pasar',()=>travel('kota')],['Kuil',()=>travel('kuil')],['Ladang',()=>travel('ladang')],['Lapangan latihan',()=>travel('latihan')],['Paviliun keluarga',()=>travel('keluarga')],['Tetap di sini']]);
 q('#isBag').onclick=()=>dlg('Tas',[...Object.entries(S.items).map(([k,v])=>k+' × '+v),...(S.bunga?['Teratai biru × '+S.bunga]:[])].join('\n')||'Tas masih kosong. Belanja di pasar kota.');
-negeri=window.Negeri({root,S,save,msg,hud});
+negeri=window.Negeri({root,S,save,msg,hud,fajar:()=>pass(1440-S.min+360)});
 q('#isState').onclick=()=>{if(negeri.terbuka())return negeri.tutup();decorOff();q('#isDlg').hidden=true;me.p=[];negeri.buka()};
 q('#isDecor').onclick=()=>{if(deco)return decorOff();deco={pick:'jalan',r:0};shelf();msg('Pilih benda, lalu ketuk lantai. Ambil: simpan lagi dan uangnya kembali.')};
 q('#isWait').onclick=()=>{pass(180);S.kenyang=clamp(S.kenyang-10);save();msg('Tiga jam berlalu.')};

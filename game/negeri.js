@@ -1,7 +1,7 @@
 /* Urusan Negeri: dewan, provinsi, proyek, perang, dan laporan harian.
    Nilai negeri sama dengan nilai cerita. Akibat di sini tidak menurunkan nilai di bawah 5,
    supaya cerita utama tidak tamat hanya karena urusan harian. */
-window.Negeri=({root,S,save,msg,hud})=>{
+window.Negeri=({root,S,save,msg,hud,fajar})=>{
 const KEYS={emas:['deben','Emas'],gandum:['gandum','Gandum'],rakyat:['rakyat','Rakyat'],tentara:['tentara','Tentara'],dewa:['restu','Dewa'],istana:['wibawa','Istana']};
 const val=k=>S[KEYS[k][0]];
 function ubah(fx){const out=[];for(const[k,d]of Object.entries(fx||{})){if(!d)continue;const p=KEYS[k][0],a=S[p],b=Math.max(Math.min(5,a),Math.min(100,a+d));S[p]=b;out.push(KEYS[k][1]+(d>0?' +':' ')+d)}return out.join(' · ')}
@@ -119,7 +119,7 @@ const bar=v=>{const b=E('div','bar'),i=E('i');i.style.width=lim(v)+'%';b.appendC
 const TAB={
  lapor(box){const n=N(),k=E('div','kartu');
   k.appendChild(E('b','',n.jubileum?'★ '+n.jubileum:'Menuju Jubileum: hari '+S.day+' dari 30'));
-  k.appendChild(E('div','','Proyek selesai '+n.selesai.length+'/'+PROYEK.length+' · Kemenangan perang '+n.menang+' · Ancaman Zarkan '+n.ancaman+'%'));box.appendChild(k);
+  k.appendChild(E('div','','Proyek selesai '+n.selesai.length+'/'+PROYEK.length+' · Kemenangan perang '+n.menang+' · Ancaman Zarkan '+n.ancaman+'%'));tombol(k,'Akhiri hari ▶',n.sidang?'perkara dewan belum diputuskan (Istana -3 jika dilewati)':'lanjut ke fajar berikutnya',()=>fajar());box.appendChild(k);
   const l=E('div','kartu');n.laporan.forEach(t=>l.appendChild(E('div','',t)));box.appendChild(l)},
  dewan(box){const n=N(),k=E('div','kartu');
   if(!n.sidang){k.appendChild(E('b','','Dewan sudah bubar untuk hari ini.'));k.appendChild(E('div','','Perkara berikutnya datang saat fajar.'));box.appendChild(k);return}
