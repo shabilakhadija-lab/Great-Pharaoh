@@ -5,50 +5,50 @@
 
 **Latar: Kuil Amun di Thebes. Sebelum fajar.**
 
-Tahun pertama pemerintahan, musim Shemu. Tujuh puluh hari telah berlalu sejak sang Paroh tua berpulang ke Barat. Jasadnya sudah dibalut linen dan dibaringkan di Lembah Para Raja.
+Tahun pertama masa pemerintahan Amenra, pada musim Shemu. Tujuh puluh hari telah berlalu sejak sang Firaun terdahulu wafat dan menempuh perjalanan ke alam baka. Jasadnya sudah dibalut linen dan dibaringkan di Lembah Para Raja.
 
-Sebelum matahari lahir kembali, Amenra mandi dengan air dari danau suci. Para imam memercikkan natron, lalu membuka segel pintu tempat patung Amun bersemayam.
+Sebelum matahari terbit, Amenra mandi dengan air dari danau suci. Para imam memercikkan natron, lalu membuka pintu ruang suci tempat patung Amun disimpan.
 
-**Hapu:** Angkatlah persembahan itu, Yang Mulia. Bukan emas, bukan roti. Patung kecil Ma'at: kebenaran, keteraturan, keadilan.
+**Hapu:** Bawalah persembahan itu, Yang Mulia. Bukan emas, bukan roti. Patung kecil Ma'at, lambang kebenaran, keteraturan, dan keadilan.
 
 **Amenra:** Ayah selalu berkata, seorang raja hidup dari Ma'at. Waktu kecil, aku mengira itu nama sejenis roti.
 
-**Hapu:** Sekarang Anda tahu. Jika Ma'at tegak, Nil meluap pada waktunya dan musuh gentar. Jika ia runtuh, Isfet, sang kekacauan, akan masuk dari pintu mana pun.
+**Hapu:** Sekarang Anda tahu. Jika Ma'at terjaga, Sungai Nil akan meluap pada waktunya dan musuh-musuh akan gentar. Namun, jika Ma'at runtuh, Isfet—kekacauan—akan menyusup dari segala penjuru.
 
 **Amenra:** Lalu jika aku salah menimbang, Hapu?
 
-**Hapu:** Maka Nil, para petani, dan anak-anak Anda yang akan membayarnya lebih dulu. Barulah Anda, di hadapan Osiris.
+**Hapu:** Maka rakyat, para petani, dan anak-anak Anda yang akan menanggung akibatnya terlebih dahulu. Setelah itu, Anda sendiri harus mempertanggungjawabkannya di hadapan Osiris.
 
-**Narator:** Di atas altar, asap kemenyan naik lurus. Para imam menganggapnya pertanda baik. Amenra hanya melihat betapa cepat asap itu lenyap.
+**Narator:** Di atas altar, asap kemenyan naik lurus. Para imam menganggapnya pertanda baik. Amenra hanya melihat betapa cepat asap itu menghilang.
 
 **Latar: Ruang takhta. Pagi hari.**
 
-Mahkota biru Khepresh diletakkan di kepalanya. Tongkat heka dan cambuk nekhakha bersilang di dadanya. Para pembesar bersujud hingga dahi menyentuh lantai.
+Mahkota biru Khepresh disematkan di kepalanya. Tongkat heka dan cambuk nekhakha disilangkan di depan dadanya. Para pembesar bersujud, menundukkan kepala hingga dahi mereka menyentuh lantai.
 
-**Narator:** Mulai pagi ini ia bukan lagi sekadar Amenra. Ia adalah Horus yang hidup, Penguasa Dua Negeri, Mesir Hulu dan Mesir Hilir.
+**Narator:** Sejak pagi itu, ia bukan lagi sekadar Amenra. Ia adalah Horus yang hidup, Penguasa Dua Negeri, Mesir Hulu dan Mesir Hilir.
 
-**Ptahmose:** Hidup, sejahtera, sehat! Yang Mulia, izinkan Tjaty Anda menyampaikan laporan pertama, sekalipun tidak seindah pujian. Gudang gandum Thebes tinggal separuh, dan catatannya tidak cocok dengan isinya.
+**Ptahmose:** Semoga hidup, sejahtera, dan sehat! Yang Mulia, izinkan saya, tjaty Anda, menyampaikan laporan pertama, sekalipun tidak seindah pujian. Persediaan gandum di gudang Thebes tinggal separuh. Jumlah yang tercatat pun tidak sesuai dengan persediaan sebenarnya.
 
-**Horemkar:** Dan dari utara datang kabar tentang kapal-kapal asing di Laut Hijau Raya. Kota-kota di seberang sana terbakar satu demi satu.
+**Horemkar:** Dari utara juga datang kabar tentang kapal-kapal asing yang terlihat di Laut Hijau Raya. Kota-kota di seberang sana terbakar satu demi satu.
 
-**Hapu:** Lalu takhta Istri Agung Raja masih kosong. Negeri ini memerlukan seorang permaisuri.
+**Hapu:** Selain itu, kedudukan Istri Agung Raja masih kosong. Negeri ini membutuhkan seorang permaisuri.
 
-**Amenra (dalam hati):** Lapar, perang, dan pernikahan. Semuanya sebelum sarapan.
+**Amenra (dalam hati):** Kelaparan, perang, dan pernikahan. Semua masalah itu datang bahkan sebelum sarapan.
 
-**Ptahmose:** Ada pula Nyonya Takhat, janda ayah Anda. Beliau meminta agar Pangeran Pentu, adik tiri Anda, tetap diberi kedudukan di istana.
+**Ptahmose:** Ada pula Nyonya Takhat, janda ayah Anda. Beliau meminta agar Pangeran Pentu, adik tiri Anda, tetap memperoleh kedudukan di istana.
 
 **PILIHAN PEMAIN:**
 
 1. "Pentu adalah darah ayahku. Beri ia jabatan pengawas kandang kerajaan."
    *(Istana +5)*
 
-2. "Jauhkan Pentu dari istana. Kirim ia mengurus tambang di gurun timur."
+2. "Jauhkan Pentu dari istana. Kirim dia untuk mengawasi tambang di gurun timur."
    *(Tentara +5, Istana -10)*
-   **Tandai:** takhat_dendam
+   **Penanda:** takhat_dendam
 
 3. "Aku belum akan memutuskan. Awasi siapa saja yang mengunjungi Nyonya Takhat."
    *(Emas -5)*
-   **Tandai:** pengintai
+   **Penanda:** pengintai
 
 ---
 
@@ -56,17 +56,17 @@ Mahkota biru Khepresh diletakkan di kepalanya. Tongkat heka dan cambuk nekhakha 
 
 **Latar: Ruang sidang kenbet. Siang hari.**
 
-Seorang petani berlutut di depan meja para hakim. Di sampingnya tergeletak sekarung gandum bersegel lumbung kerajaan.
+Seorang petani berlutut di hadapan meja para hakim. Di sampingnya tergeletak sekarung gandum bersegel lumbung kerajaan.
 
-**Petani:** Demi Amun dan demi Penguasa, saya mengambilnya. Tiga hari anak-anak saya hanya mengunyah batang papirus.
+**Petani:** Demi Amun dan demi Penguasa, saya mengambilnya. Selama tiga hari, anak-anak saya hanya bisa mengunyah batang papirus.
 
-**Bendahara:** Segel lumbung tidak bisa berbohong, Yang Mulia. Hukumannya seratus pukulan dan mengganti dua kali lipat.
+**Bendahara:** Segel lumbung tidak mungkin berdusta, Yang Mulia. Hukumannya seratus pukulan dan mengganti dua kali lipat.
 
-**Amenra:** Siapa yang mengukur panenmu tahun ini?
+**Amenra:** Siapa yang mengukur hasil panenmu tahun ini?
 
-**Petani:** Juru ukur lumbung, Yang Mulia. Takarannya lebih besar daripada takaran di pasar. Kami menyetor lebih banyak daripada yang tertulis.
+**Petani:** Juru ukur lumbung, Yang Mulia. Ukuran takarannya lebih besar daripada yang digunakan di pasar. Kami harus menyerahkan gandum lebih banyak daripada jumlah yang tercatat.
 
-Bendahara menunduk terlalu cepat.
+Bendahara itu segera menundukkan kepala, seolah berusaha menghindari tatapan sang raja.
 
 **PILIHAN PEMAIN:**
 
@@ -76,16 +76,16 @@ Bendahara menunduk terlalu cepat.
 2. "Ampuni dia. Seorang raja tidak menghukum ayah karena memberi makan anaknya."
    *(Rakyat +10, Gandum -5, Istana -5)*
 
-3. "Bawa takaran lumbung ke hadapanku. Kita timbang di sini, di depan semua orang."
+3. "Bawa alat takar dari lumbung ke hadapanku. Kita akan memeriksanya di sini, di hadapan semua orang."
    *(Rakyat +10, Istana -5)*
-   **Hasil:** Takaran lumbung ternyata seperenam lebih besar. Kelebihan gandumnya dikirim ke sebuah gudang milik pengurus harem bernama Paibek.
-   **Tandai:** gudang
+   **Hasil:** Alat takar dari lumbung itu ternyata berukuran seperenam lebih besar daripada ukuran yang semestinya. Kelebihan gandumnya dikirim ke sebuah gudang milik pengurus harem bernama Paibek.
+   **Penanda:** gudang
 
 **Jika memilih 3:**
 
 **Ptahmose:** Paibek mengurus rumah tangga Nyonya Takhat. Untuk apa seorang pengurus harem menimbun gandum sebanyak itu?
 
-**Amenra:** Gandum adalah upah. Orang yang menimbun gandum sedang membayar sesuatu.
+**Amenra:** Gandum bisa menjadi alat pembayaran. Jika seseorang menimbunnya sebanyak itu, berarti ada sesuatu yang sedang ia bayar.
 
 **Selanjutnya:**
 
@@ -95,24 +95,24 @@ Bendahara menunduk terlalu cepat.
 
 **Latar: Nilometer di tepi Nil. Pagi hari.**
 
-Bintang Sopdet telah terbit sebelum fajar, tanda bahwa air bah seharusnya datang. Seorang imam menuruni tangga batu dan membaca garis ukur pada dinding.
+Bintang Sopdet telah muncul menjelang fajar. Itu pertanda bahwa musim banjir seharusnya segera tiba. Seorang imam menuruni tangga batu dan membaca garis ukur pada dinding.
 
-**Hapu:** Dua belas hasta, Yang Mulia. Untuk tahun yang baik diperlukan enam belas.
+**Hapu:** Ketinggian air hanya dua belas hasta, Yang Mulia. Agar panen tahun ini berhasil, permukaan air setidaknya harus mencapai enam belas hasta.
 
-**Ptahmose:** Artinya ladang tinggi tidak akan terairi. Sepertiga panen akan hilang.
+**Ptahmose:** Itu berarti ladang-ladang di dataran tinggi tidak akan mendapat cukup air. Sepertiga hasil panen bisa hilang.
 
-**Horemkar:** Prajurit tidak bisa berperang dengan perut kosong. Ambil gandum dari provinsi selatan, dengan tombak bila perlu.
+**Horemkar:** Prajurit tidak mungkin bertempur dengan perut kosong. Ambil gandum dari provinsi selatan, dengan tombak bila perlu.
 
 **PILIHAN PEMAIN:**
 
-1. "Gali kanal dan tanggul selama air masih ada. Upah para penggali dibayar dengan roti dan bir."
+1. "Bangun kanal dan tanggul selagi air masih tersedia. Bayar para pekerja dengan roti dan bir."
    *(Emas -10, Gandum -5, Rakyat +5)*
-   **Tandai:** kanal
+   **Penanda:** kanal
 
 2. "Buka lumbung kerajaan. Bagikan gandum ke desa-desa sekarang juga."
    *(Gandum -20, Rakyat +15)*
 
-3. "Tarik pajak penuh dari provinsi selatan. Kirim pasukan menemani para juru tulis."
+3. "Pungut pajak sepenuhnya dari provinsi selatan. Kirim pasukan untuk mengawal para juru tulis."
    *(Gandum +15, Rakyat -15, Tentara +5)*
 
 4. "Persembahkan lembu dan emas kepada Hapi, dewa banjir."
@@ -124,15 +124,15 @@ Bintang Sopdet telah terbit sebelum fajar, tanda bahwa air bah seharusnya datang
 
 **Latar: Kuil Amun di Thebes. Sore hari.**
 
-Barisan tiang batu menjulang seperti hutan papirus. Di balik dinding, lumbung kuil penuh sampai ke atap, sementara lumbung raja terus menipis.
+Deretan tiang batu menjulang tinggi, menyerupai hutan papirus. Di balik dinding, lumbung kuil penuh hingga nyaris meluap, sementara lumbung raja terus menipis.
 
-**Hapu:** Ayah Anda menjanjikan tanah di Delta kepada Amun. Dua ribu ladang, lengkap dengan penggarapnya. Janji seorang raja tidak ikut mati bersamanya, bukan?
+**Hapu:** Ayah Anda menjanjikan tanah di Delta kepada Amun. Dua ribu ladang, lengkap dengan penggarapnya. Janji seorang raja tidak ikut terkubur bersama jasadnya, bukan?
 
-**Ptahmose:** Jika tanah itu pindah ke kuil, pajaknya tidak pernah lagi masuk ke istana. Seperempat ladang terbaik sudah dipegang para imam.
+**Ptahmose:** Jika tanah itu pindah ke kuil, pajaknya tidak pernah lagi masuk ke istana. Seperempat dari ladang terbaik sudah berada di bawah kendali para imam.
 
-**Hapu:** Dan siapa yang meyakinkan rakyat bahwa Anda putra Amun, Yang Mulia? Bukan para juru tulis pajak.
+**Hapu:** Dan siapa yang meyakinkan rakyat bahwa Anda putra Amun, Yang Mulia? Bukan para juru tulis pemungut pajak.
 
-**Amenra (dalam hati):** Ia tersenyum ketika mengucapkannya. Itu ancaman yang dibungkus doa.
+**Amenra (dalam hati):** Hapu tersenyum saat mengucapkannya. Amenra tahu, senyum itu menyembunyikan ancaman yang dibungkus kata-kata doa.
 
 **PILIHAN PEMAIN:**
 
@@ -142,10 +142,10 @@ Barisan tiang batu menjulang seperti hutan papirus. Di balik dinding, lumbung ku
 2. "Amun mendapat separuhnya. Separuh lagi tetap membayar pajak untuk memberi makan negeri."
    *(Dewa -5, Gandum +10, Istana +5)*
 
-3. "Tidak sejengkal pun sebelum lumbung kuil dibuka saat paceklik."
+3. "Tak sejengkal tanah pun akan kuserahkan sebelum lumbung kuil dibuka untuk rakyat saat paceklik."
    *(Dewa -20, Gandum +15, Rakyat +10, Istana -5)*
-   **Hasil:** Hapu membungkuk dalam-dalam dan pergi tanpa memberkati. Malam itu lampu di rumah Nyonya Takhat menerima tamu berjubah imam.
-   **Tandai:** imam
+   **Hasil:** Hapu membungkuk dalam-dalam, lalu pergi tanpa mengucapkan berkat. Malam itu rumah Nyonya Takhat kedatangan seorang tamu berjubah imam.
+   **Penanda:** imam
 
 ---
 
@@ -153,30 +153,30 @@ Barisan tiang batu menjulang seperti hutan papirus. Di balik dinding, lumbung ku
 
 **Latar: Desa pekerja makam di seberang barat. Tengah hari.**
 
-Para pemahat dan pelukis yang menghias makam kerajaan meletakkan pahat mereka. Mereka berjalan melewati pos penjagaan, lalu duduk di belakang kuil pemakaman. Belum pernah ada yang berani berbuat demikian.
+Para pemahat dan pelukis yang bertugas menghias makam kerajaan meletakkan alat kerja mereka. Mereka berjalan melewati pos penjagaan, lalu duduk di belakang kuil pemakaman. Belum pernah ada seorang pun yang berani melakukan hal seperti itu.
 
-**Amennakht:** Yang Mulia, saya juru tulis desa ini. Delapan belas hari jatah emmer dan jelai tidak datang. Kami tidak punya minyak, tidak punya ikan, tidak punya pakaian.
+**Amennakht:** Yang Mulia, saya juru tulis desa ini. Selama delapan belas hari, jatah emmer dan jelai tidak pernah dibagikan kepada kami. Kami kehabisan minyak, ikan, bahkan pakaian.
 
-**Mandor:** Beri saya lima puluh orang Medjay. Sebelum matahari terbenam mereka sudah kembali bekerja.
+**Mandor:** Berikan lima puluh prajurit Medjay kepadaku. Sebelum matahari terbenam, mereka pasti sudah kembali bekerja.
 
-**Amennakht:** Kami tidak melawan raja. Kami mengadu kepada raja. Siapa lagi tempat kami mengadu?
+**Amennakht:** Kami tidak sedang melawan raja. Kami datang untuk mengadukan nasib kami kepada raja. Kepada siapa lagi kami harus meminta pertolongan?
 
-**Amenra (dalam hati):** Tangan-tangan inilah yang akan melukis jalanku menuju keabadian. Dan tangan-tangan itu sedang gemetar karena lapar.
+**Amenra (dalam hati):** Tangan-tangan inilah yang kelak melukis jalan menuju keabadianku. Namun, kini tangan-tangan itu gemetar karena kelaparan.
 
 **PILIHAN PEMAIN:**
 
-1. "Bayar seluruh jatah hari ini juga, dari gudang istanaku sendiri."
+1. "Bayarkan seluruh jatah mereka hari ini juga. Ambil persediaannya dari gudang istanaku sendiri."
    *(Gandum -15, Rakyat +15, Kepercayaan Tiye +10)*
-   **Tandai:** jatah
+   **Penanda:** jatah
 
 2. "Selidiki ke mana jatah mereka pergi, dan bayar separuhnya sekarang."
    *(Gandum -10, Rakyat +5, Istana -5)*
-   **Hasil:** Catatan penerimaan dibubuhi cap Paibek. Jatah para pekerja tidak pernah hilang di jalan. Ia dibelokkan.
-   **Tandai:** gudang
+   **Hasil:** Catatan penerimaan itu memuat cap Paibek. Jatah para pekerja ternyata tidak hilang dalam perjalanan. Gandum itu sengaja dialihkan.
+   **Penanda:** gudang
 
 3. "Kembalikan mereka bekerja. Makam seorang raja tidak menunggu."
    *(Dewa +5, Rakyat -20, Istana -5)*
-   **Tandai:** dipaksa
+   **Penanda:** dipaksa
 
 ---
 
@@ -184,15 +184,15 @@ Para pemahat dan pelukis yang menghias makam kerajaan meletakkan pahat mereka. M
 
 **Latar: Taman istana. Sore hari.**
 
-Meryt berlari mengejar rubah fennec di antara pohon delima. Khaem menarik busur kecilnya di tepi kolam teratai. Senu merangkak di atas tikar, diawasi Tiye.
+Meryt berlari mengejar seekor rubah fennec di antara pohon-pohon delima. Di tepi kolam teratai, Khaem berlatih menarik busur kecilnya. Sementara itu, Senu merangkak di atas tikar di bawah pengawasan Tiye.
 
 **Meryt:** Ayah! Kalau Ayah dewa, mengapa Ayah bisa mengantuk?
 
-**Amenra:** Karena dewa yang satu ini harus membaca empat puluh gulungan papirus semalam.
+**Amenra:** Karena dewa yang satu ini masih harus membaca empat puluh gulungan papirus setiap malam.
 
 **Khaem:** Ayah, Nenek Takhat bilang Paman Pentu lebih pantas menjadi raja daripada aku nanti.
 
-Senyum Amenra berhenti.
+Senyum Amenra perlahan menghilang.
 
 **PILIHAN PEMAIN:**
 
@@ -207,11 +207,11 @@ Senyum Amenra berhenti.
 
 **Adegan berikutnya: Kamar Nefret. Malam hari.**
 
-**Nefret:** Perempuan itu mulai berbicara kepada anak-anak. Itu berarti ia sudah selesai berbicara kepada orang dewasa.
+**Nefret:** Perempuan itu mulai memengaruhi anak-anak. Itu berarti ia sudah tidak lagi berusaha membujuk orang-orang dewasa.
 
 **Amenra:** Kau menuduh janda ayahku?
 
-**Nefret:** Aku hanya meminta Yang Mulia membuka mata. Di istana, pisau jarang datang dari depan.
+**Nefret:** Aku hanya ingin Yang Mulia lebih waspada. Di istana, ancaman jarang datang dari arah yang terlihat.
 
 ---
 
@@ -219,15 +219,15 @@ Senyum Amenra berhenti.
 
 **Latar: Dermaga di tepi Nil. Pagi hari.**
 
-Lima kapal panjang merapat setelah berbulan-bulan berlayar ke Punt, Tanah Para Dewa. Para pelaut menurunkan pohon kemenyan yang akarnya dibungkus tanah, gading, kayu hitam, dan seekor babun yang marah kepada semua orang.
+Lima kapal panjang akhirnya merapat setelah berbulan-bulan mengarungi lautan menuju Punt, Tanah Para Dewa. Para pelaut menurunkan pohon kemenyan yang akarnya dibungkus tanah, gading, kayu hitam, dan seekor babun yang tampak marah kepada siapa saja yang mendekat.
 
 **Meryt:** Ayah, babun itu mengambil rotiku!
 
-**Amenra:** Itu hewan suci dewa Thoth. Anggap saja kau baru saja memberi persembahan.
+**Amenra:** Itu hewan suci dewa Thoth. Anggap saja kau baru saja memberikan persembahan kepada dewa.
 
-**Bendahara:** Muatan ini cukup untuk mengisi kembali perbendaharaan, Yang Mulia. Atau untuk memenuhi kuil. Atau untuk membeli gandum dari negeri lain. Tidak ketiganya sekaligus.
+**Bendahara:** Hasil perdagangan ini cukup untuk mengisi kembali perbendaharaan, Yang Mulia. Namun, kita hanya bisa memilih satu: memperkuat kas kerajaan, memenuhi kebutuhan kuil, atau membeli gandum dari negeri lain. Persediaannya tidak cukup untuk melakukan ketiganya sekaligus.
 
-**Satiah:** Atau sebagian dibagikan kepada keluarga para pelaut. Dua puluh orang tidak ikut pulang.
+**Satiah:** Atau sebagian dibagikan kepada keluarga para pelaut. Dua puluh pelaut tidak pernah kembali.
 
 **PILIHAN PEMAIN:**
 
@@ -246,9 +246,9 @@ Lima kapal panjang merapat setelah berbulan-bulan berlayar ke Punt, Tanah Para D
 
 **Latar: Kamar Senu. Tengah malam.**
 
-Tangisan Senu memecah malam. Tubuhnya panas seperti batu di bawah matahari. Di samping buaian ada cawan ramuan yang baru diminumnya.
+Tangisan Senu memecah keheningan malam. Tubuhnya terasa panas seperti batu yang lama terjemur matahari. Di samping buaian ada cawan ramuan yang baru diminumnya.
 
-**Tiye:** Ia sehat saat petang! Seorang pelayan membawa ramuan itu, katanya dari tabib istana. Tabib bersumpah tidak pernah mengirimnya.
+**Tiye:** Sore tadi ia masih sehat! Seorang pelayan membawa ramuan itu, katanya dari tabib istana. Namun, tabib istana bersumpah bahwa ia tidak pernah mengirimkan ramuan itu.
 
 **PILIHAN PEMAIN:**
 
@@ -256,44 +256,44 @@ Tangisan Senu memecah malam. Tubuhnya panas seperti batu di bawah matahari. Di s
    *(Kepercayaan Ilyra +15)*
    **Hasil:** Ilyra mengenali akar pahit di dalam cawan dan memberi Senu susu serta arang halus. Menjelang fajar demamnya turun.
 
-2. "Tutup semua pintu harem. Tidak seorang pun keluar sebelum pelayan itu ditemukan."
+2. "Tutup seluruh pintu harem. Jangan biarkan siapa pun keluar sebelum pelayan itu ditemukan."
    *(Istana -10, Tentara +5, Kepercayaan Tiye +10)*
-   **Hasil:** Pelayan itu tertangkap di pintu dapur. Di dalam sabuknya terselip sepotong lilin berbentuk manusia.
-   **Tandai:** lilin
+   **Hasil:** Pelayan itu tertangkap di pintu dapur. Tersembunyi di balik ikat pinggangnya, terdapat sebuah boneka kecil dari lilin berbentuk manusia.
+   **Penanda:** lilin
 
-3. "Tangkap Satiah. Orang-orang bilang ia iri pada kelahiran Senu."
+3. "Tangkap Satiah. Orang-orang mengatakan bahwa ia iri karena Senu telah lahir."
    *(Istana -10, Kepercayaan Satiah -30, Kepercayaan Tiye -5)*
    **Hasil:** Tidak ditemukan apa pun di kamar Satiah. Pelayan yang sesungguhnya sudah lama pergi.
 
-**Tiye:** Aku tidak meminta takhta untuknya, Yang Mulia. Aku bahkan tidak meminta Anda mengingat hari lahirnya. Aku hanya minta ia dibiarkan hidup.
+**Tiye:** Aku tidak pernah meminta takhta untuknya, Yang Mulia. Aku bahkan tidak meminta Anda mengingat hari kelahirannya. Aku hanya memohon agar ia dibiarkan hidup.
 
-**Amenra:** Ia anakku, Tiye. Aku mengingat hari lahirnya. Malam itu kau menyuruhku berhenti mondar-mandir.
+**Amenra:** Ia anakku, Tiye. Aku mengingat hari lahirnya. Malam itu kau bahkan menyuruhku berhenti berjalan mondar-mandir.
 
-Untuk pertama kalinya malam itu, Tiye hampir tersenyum.
+Untuk pertama kalinya malam itu, senyum tipis nyaris muncul di wajah Tiye.
 
 **Adegan berikutnya: Kamar Satiah. Menjelang fajar.**
 
-**Satiah:** Ada yang harus Yang Mulia dengar. Semalam dayangku melihat Paibek membawa gulungan ke dermaga. Kapalnya menuju selatan, ke tempat saudara Nyonya Takhat memimpin pasukan.
+**Satiah:** Ada sesuatu yang harus Yang Mulia ketahui. Semalam dayangku melihat Paibek membawa gulungan ke dermaga. Kapalnya menuju selatan, ke tempat saudara Nyonya Takhat memimpin pasukan.
 
 **PILIHAN PEMAIN:**
 
 1. "Kau berani menyampaikannya. Aku percaya padamu."
    *(Kepercayaan Satiah +15)*
-   **Tandai:** surat
+   **Penanda:** surat
 
-2. "Kabar dari dayang bukanlah bukti. Jangan campuri urusan ini."
+2. "Laporan seorang dayang belum cukup menjadi bukti. Jangan ikut campur dalam urusan ini."
    *(Kepercayaan Satiah -10)*
 
 3. "Kirim orang Medjay menyusul kapal itu."
    *(Emas -10, Kepercayaan Satiah +10)*
    **Hasil:** Gulungan itu direbut. Isinya meminta pasukan selatan bergerak pada hari Festival Opet.
-   **Tandai:** surat
+   **Penanda:** surat
 
-**Jika tahu lilin:**
+**Jika pemain telah menemukan boneka lilin:**
 
-Hapu memeriksa boneka lilin itu lama sekali. Wajahnya memucat.
+Hapu mengamati boneka lilin itu cukup lama. Wajahnya memucat.
 
-**Hapu:** Ini sihir untuk melumpuhkan para penjaga, Yang Mulia. Dan pada lilin ini tertulis nama Anda.
+**Hapu:** Ini digunakan dalam ritual sihir untuk melumpuhkan para penjaga, Yang Mulia. Nama Anda bahkan terukir pada boneka lilin ini.
 
 **Selanjutnya:**
 
@@ -303,27 +303,27 @@ Hapu memeriksa boneka lilin itu lama sekali. Wajahnya memucat.
 
 **Latar: Ruang dewan perang. Pagi hari.**
 
-Seorang utusan datang dengan kaki berdebu. Bangsa-bangsa dari laut, orang Peleset, Sherden, dan kawan-kawannya, bergerak dengan kapal dan gerobak. Mereka membawa serta istri dan anak. Mereka tidak datang untuk menjarah lalu pulang. Mereka datang untuk tinggal.
+Seorang utusan datang dengan kaki berdebu. Bangsa-bangsa dari seberang laut—Peleset, Sherden, dan sekutu mereka—bergerak maju dengan kapal serta kereta-kereta perang. Mereka membawa serta istri dan anak-anak. Mereka bukan datang untuk menjarah lalu kembali ke negeri asal. Mereka datang untuk menetap.
 
-**Ptahmose:** Negeri Hatti sudah tidak menjawab surat. Ugarit terbakar. Jika Mesir jatuh, tidak ada lagi yang tersisa untuk menuliskan sejarah siapa pun.
+**Ptahmose:** Negeri Hatti sudah tidak menjawab surat. Ugarit terbakar. Jika Mesir jatuh, tak akan ada lagi yang tersisa untuk mencatat sejarah negeri-negeri ini.
 
 **Horemkar:** Pemimpin sekutu mereka bernama Zarkan. Pasukan daratnya menuju Sinai, kapalnya menuju muara Delta.
 
-**Ptahmose:** Perang di dua arah, dengan lumbung yang tipis.
+**Ptahmose:** Kita harus menghadapi serangan dari dua arah, sementara persediaan gandum semakin menipis.
 
 **Adegan berikutnya: Ruang pribadi Ilyra. Malam hari.**
 
-**Ilyra:** Zarkan adalah pamanku. Aku dikirim ke Mesir untuk menghitung prajuritmu dan melaporkannya.
+**Ilyra:** Zarkan adalah pamanku. Aku dahulu dikirim ke Mesir untuk menghitung jumlah prajuritmu dan melaporkannya kepada pihak mereka.
 
 **Amenra:** Berapa banyak yang sudah kau laporkan?
 
-**Ilyra:** Dua surat, pada tahun pertamaku. Setelah itu tidak ada lagi. Aku tahu di muara mana kapalnya akan masuk. Terserah padamu apakah kau mau mempercayaiku.
+**Ilyra:** Dua surat pada tahun pertamaku di sini. Setelah itu, aku tidak pernah mengirim laporan lagi. Aku tahu di muara mana kapalnya akan masuk. Terserah padamu apakah kau mau mempercayaiku.
 
 **PILIHAN PEMAIN:**
 
-1. "Tunjukkan muaranya di peta. Aku mempercayaimu."
+1. "Tunjukkan lokasi muara itu di peta. Aku akan mempercayaimu."
    *(Kepercayaan Ilyra +20, Istana -5)*
-   **Tandai:** jalur
+   **Penanda:** jalur
 
 2. "Kau akan tetap di kamarmu, dijaga, sampai perang selesai."
    *(Tentara +5, Kepercayaan Ilyra -30)*
@@ -332,37 +332,37 @@ Seorang utusan datang dengan kaki berdebu. Bangsa-bangsa dari laut, orang Pelese
 
 Sebelum berangkat, Amenra menemui Khaem yang belum mau tidur.
 
-**Khaem:** Kalau Ayah tidak pulang, apakah aku harus jadi raja besok?
+**Khaem:** Kalau Ayah tidak kembali, apakah besok aku harus menjadi raja?
 
-**Amenra:** Kalau Ayah tidak pulang, tugasmu besok hanya menjaga adik-adikmu. Sisanya bisa menunggu.
+**Amenra:** Kalau Ayah tidak kembali, tugasmu besok hanya menjaga adik-adikmu. Urusan lainnya bisa menunggu.
 
-**Khaem:** Itu lebih sulit. Meryt tidak pernah menurut.
+**Khaem:** Itu justru lebih sulit. Meryt tidak pernah mau menurut.
 
-**Amenra:** Selamat. Kau baru saja mengerti pekerjaan Ayah.
+**Amenra:** Bagus. Sekarang kau mulai memahami betapa sulitnya pekerjaan Ayah.
 
 **Latar: Muara sungai di Delta. Fajar.**
 
-Pasukan pemanah berbaris rapat di tepian. Kapal-kapal Mesir bersembunyi di balik rumpun papirus. Layar asing mulai tampak di kabut.
+Pasukan pemanah berbaris rapat di tepian. Kapal-kapal Mesir bersembunyi di balik rumpun papirus. Siluet kapal-kapal asing mulai terlihat di balik kabut.
 
 **PILIHAN PEMAIN:**
 
-1. "Biarkan mereka masuk jauh ke muara, lalu tutup jalan keluarnya."
+1. "Biarkan mereka masuk lebih jauh ke muara. Setelah itu, tutup semua jalur pelarian mereka."
    *(Tentara +10, Dewa +10, Rakyat +5)*
-   **Butuh:** jalur, keterangan Ilyra tentang muara
-   **Hasil:** Panah turun dari tepian, pengait besi membalikkan kapal. Muara itu menjadi perangkap. Zarkan ditawan hidup-hidup.
+   **Syarat:** pemain telah memperoleh informasi tentang jalur masuk kapal dari Ilyra.
+   **Hasil:** Hujan panah meluncur dari kedua tepian sungai. Kait-kait besi digunakan untuk membalikkan kapal-kapal musuh. Muara itu pun berubah menjadi perangkap. Zarkan ditawan hidup-hidup.
 
 2. "Serang mereka di laut terbuka sebelum mendekat."
    *(Tentara -25, Emas -10, Dewa +5)*
-   **Hasil:** Mesir menang, tetapi kapal sungai tidak dibuat untuk ombak. Banyak keluarga di Thebes menunggu orang yang tidak pulang.
+   **Hasil:** Mesir berhasil menang, tetapi kapal-kapal sungai tidak dirancang untuk menghadapi ombak laut. Banyak keluarga di Thebes akhirnya menanti kepulangan orang-orang yang tak pernah kembali.
 
 3. "Kirim utusan. Tawarkan tanah di tepi timur bagi keluarga mereka bila senjata diletakkan."
    *(Emas -10, Gandum -10, Rakyat +5, Tentara -5)*
-   **Hasil:** Sebagian kapal menerima dan menurunkan layar. Sisanya berbalik ke utara dan mungkin akan kembali.
-   **Tandai:** damai
+   **Hasil:** Sebagian kapal menerima tawaran itu dan menurunkan layar. Kapal-kapal lainnya berbalik ke utara, meski bukan berarti mereka tidak akan kembali.
+   **Penanda:** damai
 
 **Adegan setelah perang: Halaman istana. Siang hari.**
 
-Para tawanan digiring melewati gerbang. Di antara mereka ada anak-anak yang belum pernah melihat piramida tua di utara.
+Para tawanan digiring melewati gerbang. Di antara para tawanan itu terdapat anak-anak yang bahkan belum pernah melihat piramida-piramida kuno di utara.
 
 **Ptahmose:** Menurut kebiasaan, tawanan menjadi pekerja di kuil dan ladang, atau prajurit di bawah panji Yang Mulia.
 
@@ -371,7 +371,7 @@ Para tawanan digiring melewati gerbang. Di antara mereka ada anak-anak yang belu
 1. "Serahkan mereka kepada kuil-kuil sebagai pekerja."
    *(Emas +15, Dewa +10, Rakyat -5)*
 
-2. "Beri mereka tanah dan benih. Mereka membayar pajak seperti orang Mesir."
+2. "Berikan mereka tanah dan benih untuk bercocok tanam. Setelah itu, mereka akan membayar pajak sebagaimana rakyat Mesir lainnya."
    *(Gandum +10, Istana -5, Rakyat +5)*
 
 3. "Jadikan yang sanggup sebagai prajurit, dan jaga keluarga mereka tetap utuh."
@@ -383,53 +383,53 @@ Para tawanan digiring melewati gerbang. Di antara mereka ada anak-anak yang belu
 
 **Latar: Jalan arak-arakan dari Karnak. Pagi hari.**
 
-Air bah telah surut meninggalkan lumpur hitam. Patung Amun diusung di atas perahu suci, diiringi sistrum, genderang, dan asap kemenyan. Seluruh Thebes tumpah ke jalan untuk memohon pembaruan bagi rajanya.
+Air bah telah surut dan meninggalkan hamparan lumpur hitam yang subur. Patung Amun diusung di atas perahu suci, diiringi sistrum, genderang, dan asap kemenyan. Seluruh penduduk Thebes memenuhi jalanan untuk menyaksikan upacara pembaruan bagi sang raja.
 
-**Narator:** Di Opet, Amun meminjamkan kembali nyawanya kepada raja. Raja masuk ke ruang suci seorang diri, dan keluar sebagai manusia baru. Siapa pun yang ingin menggantikannya harus bertindak sebelum fajar.
+**Narator:** Di Opet, Amun menganugerahkan kembali kehidupan dan kekuatan kepada sang raja. Raja masuk ke ruang suci seorang diri, dan keluar sebagai manusia baru. Siapa pun yang berniat merebut takhtanya harus bertindak sebelum fajar.
 
-**Jika tahu imam:**
+**Jika pemain telah mengetahui keterlibatan para imam:**
 
-Para imam berjalan di belakang patung Amun tanpa menyebut nama raja. Orang-orang memperhatikan, lalu saling berpandangan.
+Para imam berjalan di belakang patung Amun tanpa menyebut nama raja. Rakyat menyadarinya dan mulai saling bertukar pandang dengan gelisah.
 
 **Akibat:** *(Dewa -10, Istana -5)*
 
 **Selanjutnya:**
 
-**Jika tahu kanal:**
+**Jika pemain telah memilih pembangunan kanal:**
 
-Kanal yang digali setahun lalu penuh berisi air. Ladang yang dahulu retak kini menghijau.
+Kanal yang dibangun setahun sebelumnya kini terisi penuh oleh air. Ladang-ladang yang dahulu kering dan retak kini kembali menghijau.
 
 **Akibat:** *(Gandum +20, Rakyat +5)*
 
 **Selanjutnya:**
 
-**Jika tahu dipaksa:**
+**Jika pemain sebelumnya memilih memaksa para pekerja kembali bekerja:**
 
-Di tepi jalan, tidak seorang pun pekerja dari desa makam ikut bersorak. Sebagian membalikkan badan ketika tandu raja lewat.
+Di tepi jalan, tak seorang pun pekerja dari desa makam ikut bersorak. Beberapa di antara mereka bahkan memalingkan wajah ketika tandu sang raja melintas.
 
 **Akibat:** *(Rakyat -15, Istana -10)*
 
 **Selanjutnya:**
 
-Malamnya raja beristirahat di paviliun istana. Para penjaga di pintu timur diganti lebih awal daripada biasanya.
+Malamnya raja beristirahat di paviliun istana. Pergantian penjaga di gerbang timur dilakukan lebih awal dari biasanya.
 
 **PILIHAN PEMAIN:**
 
-1. "Ada yang tidak beres. Ganti seluruh penjaga dengan orang pilihan Horemkar."
+1. "Ada sesuatu yang tidak beres. Ganti seluruh penjaga dengan orang-orang pilihan Horemkar."
    *(Tentara +5)*
    **Butuh:** surat, bukti tentang hari yang dipilih para pengkhianat
-   **Hasil:** Orang-orang bersenjata masuk lewat pintu timur dan mendapati pedang Horemkar sudah menunggu. Tidak setetes pun darah raja tumpah.
-   **Tandai:** selamat
+   **Hasil:** Para penyusup bersenjata menerobos gerbang timur, tetapi mereka justru disambut oleh pasukan Horemkar yang telah bersiaga. Tidak setetes pun darah raja tumpah.
+   **Penanda:** selamat
 
 2. "Aku akan tidur di kamar anak-anak malam ini."
    *(Kepercayaan Tiye +10, Kepercayaan Satiah +5)*
-   **Hasil:** Para penyusup menemukan ranjang raja kosong. Mereka lari, tetapi seorang penjaga tua gugur menghalangi mereka.
-   **Tandai:** selamat
+   **Hasil:** Para penyusup mendapati ranjang sang raja kosong. Mereka melarikan diri, tetapi seorang penjaga tua gugur saat berusaha menghalangi mereka.
+   **Penanda:** selamat
 
 3. "Ini malam suci. Biarkan para penjaga beristirahat."
    *(Dewa +5, Tentara -10, Istana -10)*
-   **Hasil:** Sebilah belati berkilat dalam gelap. Amenra menangkisnya dengan lengan, lalu teriakan Satiah membangunkan seisi istana. Raja selamat, tetapi lukanya dalam.
-   **Tandai:** terluka
+   **Hasil:** Sebilah belati berkilat dalam gelap. Amenra menangkis serangan itu dengan lengannya. Teriakan Satiah segera membangunkan seluruh penghuni istana. Raja selamat, tetapi lukanya dalam.
+   **Penanda:** terluka
 
 ---
 
@@ -437,31 +437,31 @@ Malamnya raja beristirahat di paviliun istana. Para penjaga di pintu timur digan
 
 **Latar: Balai pengadilan. Siang hari.**
 
-Nama-nama dibacakan satu per satu: Paibek si pengurus harem, para juru minum, seorang pengawas ternak, dan di ujung daftar, Nyonya Takhat serta Pangeran Pentu.
+Nama para tertuduh dibacakan satu per satu: Paibek si pengurus harem, para juru minum, seorang pengawas ternak, dan di ujung daftar, Nyonya Takhat serta Pangeran Pentu.
 
-**Jika tahu gudang:**
+**Jika pemain telah menemukan bukti tentang gudang:**
 
-Catatan gandum dibuka di hadapan hakim. Setiap karung yang hilang berakhir sebagai upah bagi seorang pengkhianat. Tidak ada lagi yang bisa membantah.
+Catatan gandum dibuka di hadapan hakim. Setiap karung gandum yang hilang ternyata digunakan untuk membayar para pengkhianat. Tidak ada lagi yang bisa membantah.
 
 **Akibat:** *(Istana +15, Rakyat +5)*
 
 **Selanjutnya:**
 
-**Jika belum tahu gudang:**
+**Jika pemain belum menemukan bukti tentang gudang:**
 
-Para tertuduh saling melempar kesalahan. Tanpa catatan harta, separuh dari mereka pandai berkelit, dan orang-orang mulai berbisik bahwa raja menghukum tanpa bukti.
+Para tertuduh saling melempar kesalahan. Tanpa catatan keuangan sebagai bukti, separuh dari mereka berhasil mengelak dari tuduhan. Rakyat pun mulai berbisik bahwa sang raja menjatuhkan hukuman tanpa bukti yang kuat.
 
 **Akibat:** *(Istana -15, Rakyat -5)*
 
 **Selanjutnya:**
 
-**Paibek:** Saya hanya pengurus rumah tangga, Yang Mulia. Siapa yang akan percaya seorang pengurus berani bermimpi sebesar ini sendirian?
+**Paibek:** Saya hanya pengurus rumah tangga, Yang Mulia. Siapa yang akan percaya bahwa seorang pengurus rumah tangga berani menyusun rencana sebesar ini seorang diri?
 
-**Takhat:** Suamiku berjanji bahwa anakku akan berdiri di dekat takhta. Janji raja tidak ikut mati bersamanya. Tanyakan saja kepada Hapu.
+**Takhat:** Suamiku pernah berjanji bahwa anakku akan berdiri di sisi takhta. Janji raja tidak ikut mati bersamanya. Tanyakan saja kepada Hapu.
 
 Paibek berkata bahwa Selir Nefret pun mengetahui rencana itu, demi mendudukkan Khaem lebih cepat.
 
-**Nefret:** Aku menginginkan takhta untuk anakku, itu benar. Tetapi bukan takhta yang dibangun di atas jasad ayahnya.
+**Nefret:** Memang benar aku menginginkan takhta untuk anakku. Namun, bukan takhta yang harus dibangun di atas jasad ayahnya sendiri.
 
 **PILIHAN PEMAIN:**
 
@@ -471,7 +471,7 @@ Paibek berkata bahwa Selir Nefret pun mengetahui rencana itu, demi mendudukkan K
 2. "Periksa dia seperti yang lain. Tidak ada yang berada di atas Ma'at."
    *(Istana +10, Kepercayaan Nefret -20)*
 
-**Amenra (dalam hati):** Mereka mengangkat tangan terhadap rumahku. Sekarang tanganku yang memegang timbangan.
+**Amenra (dalam hati):** Mereka telah mengancam keluargaku. Kini, akulah yang memegang timbangan keadilan.
 
 **PILIHAN PEMAIN:**
 
@@ -481,7 +481,7 @@ Paibek berkata bahwa Selir Nefret pun mengetahui rencana itu, demi mendudukkan K
 2. "Aku sendiri yang akan menjatuhkan hukuman, seberat-beratnya, hari ini juga."
    *(Tentara +5, Istana -15, Dewa -15, Rakyat -5)*
 
-3. "Buang mereka ke tambang jauh di selatan. Keluarga yang tidak bersalah jangan disentuh."
+3. "Kirim mereka ke tambang-tambang terpencil di selatan. Jangan hukum anggota keluarga mereka yang tidak bersalah."
    *(Rakyat +10, Tentara -10)*
 
 ---
@@ -490,15 +490,15 @@ Paibek berkata bahwa Selir Nefret pun mengetahui rencana itu, demi mendudukkan K
 
 **Latar: Ruang takhta. Senja.**
 
-**Jika tahu terluka:**
+**Jika Amenra terluka:**
 
-Amenra duduk dengan lengan terbalut linen dan madu. Untuk pertama kalinya para pembesar melihat bahwa dewa mereka bisa berdarah.
+Amenra duduk di singgasananya dengan lengan yang masih dibalut linen dan diolesi madu. Untuk pertama kalinya para pembesar melihat bahwa dewa mereka bisa berdarah.
 
 **Selanjutnya:**
 
-**Jika tahu damai:**
+**Jika pemain memilih jalan damai:**
 
-Di Laut Hijau Raya, layar-layar asing yang dahulu pergi belum kembali. Belum.
+Di Laut Hijau Raya, kapal-kapal asing yang dahulu mundur belum juga kembali. Setidaknya, belum saat ini.
 
 **Selanjutnya:**
 
@@ -518,25 +518,25 @@ Pilih seorang permaisuri. Pilihan hanya terbuka bila kepercayaannya paling sedik
 
 **1. RATU PENJAGA TAKHTA**
 
-Nefret mengenakan mahkota berbulu ganda. Ia menata kembali catatan lumbung, mengganti juru ukur yang curang, dan mengajari Khaem membaca hukum sebelum mengajarinya memberi perintah.
+Nefret mengenakan mahkota berhias dua bulu. Ia membenahi catatan persediaan lumbung, memecat para juru ukur yang curang, dan mengajari Khaem memahami hukum sebelum mengajarinya memberi perintah.
 
 **Narator:** Di bawah Amenra dan Nefret, tidak ada karung gandum yang hilang tanpa tercatat.
 
 **2. ISTANA YANG HANGAT**
 
-Satiah menjadi Istri Agung Raja. Ia membuka pintu harem bagi terang, dan mempertemukan anak-anak dari tiga ibu di satu meja setiap senja.
+Satiah menjadi Istri Agung Raja. Ia membuka kehidupan harem agar lebih terbuka, dan mempertemukan anak-anak dari tiga ibu di satu meja setiap senja.
 
-**Narator:** Di istana itu orang belajar bahwa keluarga yang saling percaya lebih sulit ditembus daripada tembok batu.
+**Narator:** Di istana itu orang belajar bahwa keluarga yang saling percaya jauh lebih sulit dipecah daripada tembok batu.
 
 **3. DAMAI DUA NEGERI**
 
-Ilyra, yang dahulu datang sebagai mata-mata, duduk di sisi takhta. Ia menulis sendiri surat damai dalam dua bahasa.
+Ilyra, yang dahulu datang sebagai mata-mata, duduk di samping takhta. Ia menulis sendiri perjanjian damai dalam dua bahasa.
 
 **Narator:** Orang-orang dari seberang laut kini datang membawa kayu dan tembaga, bukan tombak.
 
 **4. DOA SEORANG IBU**
 
-Tiye menjadi permaisuri. Ia mendirikan rumah pengobatan di samping kuil dan memastikan jatah para pekerja tidak pernah terlambat lagi.
+Tiye menjadi permaisuri. Ia mendirikan rumah pengobatan di samping kuil dan memastikan jatah makanan para pekerja selalu dibagikan tepat waktu.
 
 **Narator:** Kelak orang di desa makam menyebut namanya lebih sering daripada nama sang raja.
 
@@ -548,13 +548,13 @@ Amenra membiarkan singgasana kedua tetap kosong. Ia memerintah sendirian, dan se
 
 **6. KERAJAAN YANG TUMBANG**
 
-Lumbung kosong, pembesar berkhianat, atau prajurit berpaling. Satu saja sudah cukup. Pintu istana digedor pada malam hari, dan tidak ada yang datang membela.
+Lumbung yang kosong, pengkhianatan para pembesar, atau pembelotan para prajurit—satu saja sudah cukup untuk menghancurkan kerajaan. Pada suatu malam, gerbang istana digedor. Namun, tak seorang pun datang untuk membela sang raja.
 
-**Narator:** Ma'at telah pergi dari Dua Negeri. Nama Amenra dipahat keluar dari dinding, seakan ia tidak pernah ada.
+**Narator:** Ma'at telah pergi dari Dua Negeri. Nama Amenra dihapus dari dinding-dinding kuil, seolah-olah ia tidak pernah hidup.
 
 **PENUTUP**
 
-**Narator:** Orang Mesir percaya bahwa di akhir hidup, jantung seseorang ditimbang melawan sehelai bulu Ma'at.
+**Narator:** Orang Mesir percaya bahwa setelah kematian, jantung seseorang akan ditimbang dan dibandingkan dengan sehelai bulu Ma'at.
 
 Raja pun tidak dikecualikan.
 

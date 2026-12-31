@@ -21,5 +21,5 @@ Urusan Negeri (`game/negeri.js`): dewan, harem dan selir baru, provinsi, pembang
 
 Calon selir baru: Neferu, Sitre, Selene, Kiya, Iset, Amani, Lian (gambar di `assets/karakter/selir_<nama>_*.png`).
 
-Naskah: `cerita/naskah.md` (versi lama di `naskah_v1.md`). Penanda: `**Tandai:** x`, `**Butuh:** x, alasan`, `**Jika tahu x:**` / `**Jika belum tahu x:**`, `**Akibat:** *(Rakyat -5)*`.
-Sprite hewan dan perabot: `python3 game/hewan.py`.
+Naskah: `cerita/naskah.md` (versi lama di `naskah_v1.md`). Penanda: `**Tandai:** x`, `**Butuh:** x, alasan`, `**Jika tahu x:**` / `**Jika belum tahu x:**`, `**Akibat:** *(Rakyat -5)*`. Boleh juga ditulis `**Penanda:** x`, `**Syarat:** ...`, `**Jika pemain telah ...:**` (kata kunci di `game/build.py`).
+Sprite hewan dan perabot (semua dari aset asli): `python3 game/hewan.py`.

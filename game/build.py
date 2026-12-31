@@ -2,6 +2,12 @@
 import re, json, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 lines = (root/'cerita/naskah.md').read_text(encoding='utf-8').split('\n')
+# kalimat syarat boleh ditulis bebas; kata kuncinya menentukan penandanya
+KUNCI = {'lilin':'lilin', 'imam':'imam', 'kanal':'kanal', 'maksa':'dipaksa', 'gudang':'gudang', 'terluka':'terluka', 'damai':'damai', 'Ilyra':'jalur', 'surat':'surat'}
+def penanda(kalimat):
+    ada = [v for k, v in KUNCI.items() if k in kalimat]
+    assert len(ada) == 1, ('syarat tidak dikenali', kalimat)
+    return ada[0]
 STAT = {'Emas','Gandum','Rakyat','Tentara','Dewa','Istana'}
 out, endings, branch, i, end = [], [], None, 0, None
 flag = None
@@ -17,6 +23,8 @@ while i < len(lines):
     if l == '---': branch = flag = None; continue
     m = re.match(r'\*\*Jika (belum )?tahu (\w+):\*\*', l)
     if m: flag = [m[2], 0 if m[1] else 1]; continue
+    m = re.match(r'\*\*Jika (?:pemain|Amenra) (.+):\*\*$', l)
+    if m: flag = [penanda(m[1]), 0 if re.search(r'\bbelum\b', m[1]) else 1]; continue
     m = re.match(r'\*\*Akibat:\*\*\s*\*\((.+)\)\*', l)
     if m: add({'t':'fx','fx':[[p.split()[0], int(p.split()[1])] for p in m[1].split(', ')]}); continue
     if l.startswith('### '): add({'t':'chapter','x':l[4:].title().replace('Bab','Bab')}); continue
@@ -43,7 +51,10 @@ while i < len(lines):
                     opts[-1]['fx'].append([f[2], int(f[3])])
                 i += 1
             elif s.startswith('**Hasil:**'): opts[-1]['after'] = clean(s.split(':**',1)[1]); i += 1
-            elif s.startswith('**Tandai:**'): opts[-1]['flag'] = s.split(':**',1)[1].strip(); i += 1
+            elif s.startswith(('**Tandai:**', '**Penanda:**')): opts[-1]['flag'] = s.split(':**',1)[1].strip(); i += 1
+            elif s.startswith('**Syarat:**'):
+                why = s.split(':**',1)[1].strip().rstrip('.')
+                opts[-1]['need'] = penanda(why); opts[-1]['why'] = why.replace('pemain telah memperoleh ', ''); i += 1
             elif s.startswith('**Butuh:**'):
                 k, why = s.split(':**',1)[1].strip().split(', ', 1); opts[-1]['need'] = k; opts[-1]['why'] = why; i += 1
             else: break

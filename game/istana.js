@@ -418,7 +418,8 @@ function stamp(n,x,y,flip,part){const im=spr(n);if(!im.complete||!im.width)retur
 function animal(a){
  const[x,y]=iso(a.px+.5,a.py+.5),moving=a.p.length>0,f=moving?1+Math.floor(t*(a.kind==='cat'||a.kind==='fennec'?10:7))%4:0;
  oval(x,y+1,{cow:15,horse:15,donkey:13,cheetah:12,goat:9,ibis:5,falcon:5}[a.kind]||8,3,'#2a12284d');
- stamp('h_'+a.kind+'_'+f,x,y+2-(moving?0:Math.max(0,Math.sin(t*2+a.w))*.4),a.flip);
+ const punya=!['cat','fennec','falcon','cheetah'].includes(a.kind);
+ stamp('h_'+a.kind+'_'+(!moving&&a.back&&punya?'back':f),x,y+2-(moving?0:Math.max(0,Math.sin(t*2+a.w))*.4),a.flip);
 }
 /* buaya dan kuda nil berendam di Nil */
 const SWIM={ladang:[['croc',7,2,0],['hippo',21,1.6,2],['croc',26,2.6,4]],kota:[['hippo',4,1.4,1],['croc',22,1.8,3]]};
