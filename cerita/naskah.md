@@ -132,7 +132,7 @@ Deretan tiang batu menjulang tinggi, menyerupai hutan papirus. Di balik dinding,
 
 **Hapu:** Dan siapa yang meyakinkan rakyat bahwa Anda putra Amun, Yang Mulia? Bukan para juru tulis pemungut pajak.
 
-**Amenra (dalam hati):** Hapu tersenyum saat mengucapkannya. Amenra tahu, senyum itu menyembunyikan ancaman yang dibungkus kata-kata doa.
+**Amenra (dalam hati):** Ia tersenyum saat mengucapkannya. Aku tahu, itu ancaman yang dibungkus doa.
 
 **PILIHAN PEMAIN:**
 
@@ -303,7 +303,7 @@ Hapu mengamati boneka lilin itu cukup lama. Wajahnya memucat.
 
 **Latar: Ruang dewan perang. Pagi hari.**
 
-Seorang utusan datang dengan kaki berdebu. Bangsa-bangsa dari seberang laut—Peleset, Sherden, dan sekutu mereka—bergerak maju dengan kapal serta kereta-kereta perang. Mereka membawa serta istri dan anak-anak. Mereka bukan datang untuk menjarah lalu kembali ke negeri asal. Mereka datang untuk menetap.
+Seorang utusan datang dengan kaki berdebu. Bangsa-bangsa dari seberang laut—Peleset, Sherden, dan sekutu mereka—bergerak maju dengan kapal serta gerobak-gerobak. Mereka membawa serta istri dan anak-anak. Mereka bukan datang untuk menjarah lalu kembali ke negeri asal. Mereka datang untuk menetap.
 
 **Ptahmose:** Negeri Hatti sudah tidak menjawab surat. Ugarit terbakar. Jika Mesir jatuh, tak akan ada lagi yang tersisa untuk mencatat sejarah negeri-negeri ini.
 
