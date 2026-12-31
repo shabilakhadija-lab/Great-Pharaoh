@@ -17,7 +17,7 @@ const PROYEK=[['kanal','Kanal Nil',8,{emas:3},{gandum:3},'Gandum +3 setiap hari'
  ['barak','Barak Prajurit',7,{emas:3,gandum:2},{tentara:2},'Tentara +2 setiap hari'],
  ['kuil','Kuil Amun',9,{emas:4},{dewa:2},'Dewa +2 setiap hari'],
  ['obat','Rumah Pengobatan',6,{emas:3},{rakyat:2},'Rakyat +2 setiap hari'],
- ['piramida','Piramida Amenra',20,{emas:4,gandum:3},{istana:2},'Istana +2 setiap hari, syarat Jubileum gemilang']];
+ ['piramida','Rumah Jutaan Tahun (kuil pemakaman)',20,{emas:4,gandum:3},{istana:2},'Istana +2 setiap hari, syarat Jubileum gemilang']];
 
 /* perkara dewan: [judul, pembicara, isi, pendapat penasihat lain, pilihan:[teks, akibat, lanjutan?]] ; lanjutan: [hari, akibat, kabar] */
 const DEWAN=[

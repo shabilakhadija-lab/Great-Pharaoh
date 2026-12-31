@@ -20,3 +20,6 @@ Gambar: `game/seni.js` menggambar dunia jelajah, `game/potong_gambar.py` memoton
 Urusan Negeri (`game/negeri.js`): dewan, harem dan selir baru, provinsi, pembangunan, perang, dan Jubileum hari ke-30; dibuka lewat tombol Negeri di dunia jelajah.
 
 Calon selir baru: Neferu, Sitre, Selene, Kiya, Iset, Amani, Lian (gambar di `assets/karakter/selir_<nama>_*.png`).
+
+Naskah: `cerita/naskah.md` (versi lama di `naskah_v1.md`). Penanda: `**Tandai:** x`, `**Butuh:** x, alasan`, `**Jika tahu x:**` / `**Jika belum tahu x:**`, `**Akibat:** *(Rakyat -5)*`.
+Sprite hewan dan perabot: `python3 game/hewan.py`.

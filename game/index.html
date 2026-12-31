@@ -56,7 +56,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 <script>
 // jembatan untuk istana.js
 window.GP={fresh:()=>fresh(),load:()=>load(),start:s=>start(s),title:()=>title()};
-const $=s=>document.querySelector(s), img=n=>(window.IMGS&&IMGS[n])||'img/'+n+'.webp', KEY='greatpharaoh-v1';
+const $=s=>document.querySelector(s), img=n=>(window.IMGS&&IMGS[n])||'img/'+n+'.webp', KEY='greatpharaoh-v2';
 const STATS=['Emas','Gandum','Rakyat','Tentara','Dewa','Istana'], SELIR=['Nefret','Satiah','Ilyra','Tiye'];
 const N=STORY.nodes;
 let S, typing=null, auto=false, autoT, queue=[], log=[];
@@ -67,12 +67,13 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 /* tokoh: [gambar, jenis] ; p = potret, c = chibi */
 const WHO={Amenra:['amenra','p'],Nefret:['nefret','p'],Satiah:['satiah','p'],Ilyra:['ilyra','p'],Tiye:['tiye','p'],
  Ptahmose:['ptahmose','p'],Hapu:['hapu','p'],Horemkar:['horemkar','p'],Petani:['petani','c'],Mandor:['mandor','c'],
- 'Pekerja tua':['pekerja','c'],Meryt:['meryt','c'],Khaem:['khaem','c']};
+ 'Pekerja tua':['pekerja','c'],Amennakht:['pekerja','c'],Bendahara:['bendahara','p'],Takhat:['jamuan','p'],Paibek:['pelayan','c'],Meryt:['meryt','c'],Khaem:['khaem','c']};
 const HAS_FACE=['amenra','nefret','satiah','ilyra','tiye'];
 /* latar tiap adegan: [kata kunci judul adegan, gambar, posisi x] */
-const SCENES=[['Ruang takhta kerajaan Mesir','tahta_pagi',66],['Ruang sidang','tahta',50],['Kamar Nefret','harem_malam',27],
- ['Lokasi pembangunan','konstruksi',45],['Taman','taman_sore',50],['Kamar Senu','harem_malam',68],['Ruang dewan','peta',50],
- ['Ruang pribadi Ilyra','harem_malam',90],['Perbatasan','gurun_sore',35],['Ruang takhta','tahta_senja',66]];
+const SCENES=[['Kuil Amun','kuil',50],['Dermaga','nil',30],['Halaman istana. Malam','halaman',50],['Ruang takhta. Senja','tahta_senja',66],['Ruang takhta','tahta_pagi',66],['Ruang sidang','tahta',50],
+ ['Nilometer','nil',50],['Desa pekerja','konstruksi',45],['Taman','taman_sore',50],['Kamar Nefret','harem_malam',27],['Kamar Senu','harem_malam',68],
+ ['Kamar Satiah','harem_malam',50],['Ruang dewan','peta',50],['Ruang pribadi Ilyra','harem_malam',90],['Muara','nil_sore',50],['Halaman istana','halaman',50],
+ ['Jalan arak-arakan','nil',50],['Balai pengadilan','tahta_siang',50]];
 const faceOf=(x,w)=>w!=='Amenra'&&!SELIR.includes(w)?'':/!/.test(x)?(SELIR.includes(w)?'surprised':'serious'):/\?/.test(x)?'thinking':/senyum|sayang|bangga|Terima/i.test(x)?'charming':/tidak|jangan|harus/i.test(x)?'serious':'normal';
 const src=(w,face)=>img(WHO[w][0]+(HAS_FACE.includes(WHO[w][0])?'_'+(face||'normal'):''));
 
@@ -101,14 +102,14 @@ function show(node){
   draw(S.cast.map(c=>person(c,c===w?face:'normal')),w);
  }else{ // narasi: tampilkan yang sedang diceritakan
   const x=node.x; let l=null;
-  if(/keempat/i.test(x)) l=SELIR.map(s=>person(s));
-  else if(/Tangisan bayi|wadah ramuan yang berada/.test(x)) l=[extra('senu','senu_bayi')];
+  if(/Nefret, Satiah, Ilyra/.test(x)) l=SELIR.map(s=>person(s));
+  else if(/Tangisan Senu|Senu merangkak/.test(x)) l=[extra('senu','senu_bayi')];
   else if(/segel/i.test(x)) l=[person('Amenra','thinking')];
-  else if(/Meryt.*(Khaem|rubah)|kedua anaknya/.test(x)) l=[person('Meryt'),person('Khaem')];
-  else if(/Pasukan Raja Zarkan/.test(x)) l=[extra('t','musuh_tombak'),extra('z','zarkan'),extra('p','musuh_panah')];
-  else if(/seorang petani/.test(x)) l=[person('Amenra'),person('Petani')];
-  else if(/pekerja tua/.test(x)) l=[person('Pekerja tua')];
-  else if(/Para pekerja|banyak pekerja|para pekerja/.test(x)) l=[extra('a','pemahat'),extra('b','petani'),extra('c','pekerja')];
+  else if(/Meryt berlari/.test(x)) l=[person('Meryt'),person('Khaem')];
+  else if(/Layar asing|Bangsa-bangsa dari laut/.test(x)) l=[extra('t','musuh_tombak'),extra('z','zarkan'),extra('p','musuh_panah')];
+  else if(/Seorang petani/.test(x)) l=[person('Amenra'),person('Petani')];
+  else if(/pemahat dan pelukis/.test(x)) l=[person('Pekerja tua')];
+  else if(/pekerja dari desa/.test(x)) l=[extra('a','pemahat'),extra('b','petani'),extra('c','pekerja')];
   else if(/Para pejabat/.test(x)) l=[person('Ptahmose'),person('Horemkar'),person('Hapu')];
   else if(/Tiye/.test(x)) l=[person('Tiye','surprised')];
   else if(/Ilyra/.test(x)) l=[person('Ilyra','serious')];
@@ -157,11 +158,11 @@ function step(){
  if(!node){ending(4);return}
  S.i++;
  if(node.if&&S.pick[node.if[0]]!==node.if[1]) return step();
+ if(node.f&&!!S.flag[node.f[0]]!==!!node.f[1]) return step();
+ if(node.t==='fx'){fx(node.fx);return step()}
  if(node.t==='say'){S.cur=node;save();print(node)}
  else if(node.t==='scene'){setScene(node.x);S.q.push({w:'',x:'— '+node.x+' —'});step()}
  else if(node.t==='chapter'){
-  if(/Bab 5/i.test(node.x)&&S.flag.kanal){S.flag.kanal=0;fx([['Gandum',25]]);S.q.push({w:'',x:'Kanal yang digali bersama rakyat mulai mengairi ladang. Lumbung kembali terisi.'})}
-  if(/Bab 4/i.test(node.x)&&S.flag.paksa){fx([['Rakyat',-15]]);S.q.push({w:'',x:'Kabar buruk dari lokasi makam: para pekerja yang dipaksa siang malam akhirnya memberontak.'})}
   S.cur={w:'',x:node.x};save();
   layer(`<div class="title" style="font-size:30px">${node.x.replace(':','<br>')}</div><button class="px btn" id="go">Lanjut</button>`);
   $('#go').onclick=()=>{close();step()};
@@ -176,17 +177,15 @@ function choose(node){
   const b=document.createElement('button');b.className='px opt';
   const locked=o.need&&!S.flag[o.need];
   b.textContent=o.x;const s=document.createElement('small');
-  s.textContent=locked?'Terkunci: butuh informasi dari Ilyra':o.fx.map(label).join(' · ')||(o.need?'Korban lebih sedikit':'Membuka strategi rahasia');
+  s.textContent=locked?'Terkunci: butuh '+o.why:o.fx.map(label).join(' · ');
   b.appendChild(s);b.disabled=!!locked;l.appendChild(b);
   b.onclick=()=>{
    l.style.justifyContent='';close();chime();
    const nth=N.slice(0,S.i).filter(n=>n.t==='choice').length;
    S.pick[nth]=k;S.i++;if(o.flag)S.flag[o.flag]=1;
-   const hurt=o.flag==='pimpin'&&S.v.Tentara<50;
    fx(o.fx);log.push('» '+o.x);
    S.q.push({w:'Amenra',x:o.x});
    if(o.after)S.q.push({w:'',x:o.after});
-   if(hurt)S.q.push({w:'',x:'Sebatang panah musuh melukai bahu Paroh. Ia tetap berdiri di atas keretanya.'});
    step();
   };
  });
@@ -224,7 +223,7 @@ function title(){
  clearTimeout(autoT);if(typing){clearInterval(typing.id);typing=null}
  const old=load();
  $('#bg').style.backgroundImage=`url(${img('bg_tahta')})`;$('#bg').style.backgroundSize='cover';
- const l=layer(`<img src="${img('amenra_normal')}" alt="" style="height:250px"><div class="title">GREAT PHARAOH</div><div class="sub">Mahkota yang Berat</div>${old&&!old.done?'<button class="px btn" id="cont">Lanjutkan</button>':''}<button class="px btn" id="new">Cerita baru</button><button class="px btn" id="palace">Jelajahi istana</button>`);l.style.background='#0b0704f2';
+ const l=layer(`<img src="${img('amenra_normal')}" alt="" style="height:250px"><div class="title">GREAT PHARAOH</div><div class="sub">Timbangan Ma'at</div>${old&&!old.done?'<button class="px btn" id="cont">Lanjutkan</button>':''}<button class="px btn" id="new">Cerita baru</button><button class="px btn" id="palace">Jelajahi istana</button>`);l.style.background='#0b0704f2';
  $('#new').onclick=()=>{initAudio();start(fresh())};
  $('#palace').onclick=()=>{initAudio();close();Istana.show()};
  if($('#cont'))$('#cont').onclick=()=>{initAudio();start(old)};

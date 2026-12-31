@@ -124,7 +124,7 @@ const CITY_NPC=[
  ['Anak Pasar Nani','kid',L('#e88aa0',{small:1,dress:1}),[[14,14],[18,18],[9,9],[24,26]],['Kucingku lari ke pasar!','Mainan kayu itu bagus sekali.']]
 ].map(mk);
 const beast=(kind,x,y)=>({kind,x,y,px:x,py:y,p:[],flip:0,w:1+Math.random()*4});
-const CITY_BEASTS=[beast('donkey',8,8),beast('donkey',19,21),beast('goat',6,21),beast('goat',7,21),beast('goat',17,21),beast('cat',12,10),beast('cat',20,14)];
+const CITY_BEASTS=[beast('ibis',7,6),beast('ibis',18,6),beast('donkey',8,8),beast('donkey',19,21),beast('goat',6,21),beast('goat',7,21),beast('goat',17,21),beast('cat',12,10),beast('cat',20,14)];
 const season=()=>Math.floor((S.day-1)/3)%3;
 const TEMPLE_ROOMS=[['Ruang Suci',7,0,16,5,'#8d8478','#837a6f'],['Balairung Tiang',4,6,19,13,'#d9c091','#cfb586'],['Pelataran Suci',3,14,20,20,'#e8d6a8','#ddca9b']];
 const TEMPLE_OBJ=[['god',11,0,2,2,'sembah'],['god',8,1,1,1,'isis'],['god',15,1,1,1,'osiris'],['offer',11,4,2,1,'sesaji'],['incense',9,4,1,1],['incense',14,4,1,1],
@@ -150,7 +150,7 @@ const FARM_NPC=[
  ['Pengawas Saluran','citizen',L('#4a7f8f',{bald:1}),[[14,15],[12,7],[14,23],[22,26]],['Kalau saluran tersumbat, ladang mati.']],
  ['Gembala Intef','citizen',L('#a5623c',{band:'#f4ecd8'}),[[7,25],[12,25],[9,26],[23,26]],['Sapi-sapi gemuk musim ini.']]
 ].map(mk);
-const FARM_BEASTS=[beast('cow',4,25),beast('cow',7,26),beast('cow',15,25),beast('goat',9,25),beast('goat',11,26),beast('donkey',20,15),beast('donkey',6,15)];
+const FARM_BEASTS=[beast('ibis',6,6),beast('ibis',12,7),beast('ibis',20,6),beast('cow',4,25),beast('cow',7,26),beast('cow',15,25),beast('goat',9,25),beast('goat',11,26),beast('donkey',20,15),beast('donkey',6,15)];
 const DRILL_ROOMS=[['Lapangan Latihan',2,8,17,19,'#d3ad72','#c8a268'],['Lapangan Panah',19,4,25,19,'#b9a06a','#ae955f'],['Istal Kereta',2,2,12,6,'#a9845a','#9e794f'],['Jalur Kereta',0,21,27,26,'#dcc08a','#d2b680']];
 const DRILL_OBJ=[['stable',3,2,4,2],['stable',8,2,4,2],['chariot',5,5,2,1,'kereta'],['chariot',10,5,2,1,'kereta'],['target',20,5,1,1,'panah'],['target',22,5,1,1,'panah'],['target',24,5,1,1,'panah'],
  ['rack',2,9,2,1],['rack',2,16,2,1],['dais',9,8,3,2,'latihan'],['flag',2,19,1,1],['flag',17,8,1,1],['flag',17,19,1,1],['palm',0,7,1,1],['palm',27,3,1,1],['jar',15,3,1,1],['gate',13,27,3,1,'pulang']];
@@ -183,8 +183,8 @@ const SELIR_BARU={Neferu:[[[6,11],[9,24],[21,16],[2,5]],['Hamba sudah menata ses
 const selirNpc=(n,keluarga)=>{const[at,say]=SELIR_BARU[n];return mk([n,'family',{dress:1},keluarga?DI_PAVILIUN[n]:at,say])};
 const DI_PAVILIUN={Neferu:[[2,19],[9,12],[2,19],[6,4]],Sitre:[[20,19],[12,21],[20,19],[7,4]],Selene:[[2,13],[6,12],[2,13],[2,4]],Kiya:[[20,13],[16,12],[20,13],[20,4]],Iset:[[6,21],[3,17],[6,21],[7,3]],Amani:[[15,20],[18,17],[15,20],[16,4]],Lian:[[11,12],[11,18],[11,12],[15,4]]};
 const MAPS={latihan:{N:28,ROOMS:DRILL_ROOMS,OBJ:DRILL_OBJ,wall:new Set(),NPC:DRILL_NPC,beasts:[beast('horse',7,5),beast('horse',12,5),beast('horse',4,23)],base:'#c6a36c'},
- keluarga:{N:24,ROOMS:FAM_ROOMS,OBJ:FAM_OBJ,wall:FAM_WALL,NPC:[],beasts:[beast('cat',12,12)],base:'#c2a477'},kuil:{N:24,ROOMS:TEMPLE_ROOMS,OBJ:TEMPLE_OBJ,wall:new Set(),NPC:TEMPLE_NPC,beasts:[beast('cat',6,13),beast('cat',17,14)],base:'#c2a477'},
- ladang:{N:28,ROOMS:FARM_ROOMS,OBJ:FARM_OBJ,wall:new Set(),NPC:FARM_NPC,beasts:FARM_BEASTS,base:'#b39a62'},istana:{N:26,ROOMS,OBJ,wall,NPC,beasts:[beast('cat',21,14)],base:'#c2a477'},
+ keluarga:{N:24,ROOMS:FAM_ROOMS,OBJ:FAM_OBJ,wall:FAM_WALL,NPC:[],beasts:[beast('cat',12,12),beast('fennec',9,17),beast('cheetah',16,20)],base:'#c2a477'},kuil:{N:24,ROOMS:TEMPLE_ROOMS,OBJ:TEMPLE_OBJ,wall:new Set(),NPC:TEMPLE_NPC,beasts:[beast('ibis',8,15),beast('cat',6,13),beast('cat',17,14)],base:'#c2a477'},
+ ladang:{N:28,ROOMS:FARM_ROOMS,OBJ:FARM_OBJ,wall:new Set(),NPC:FARM_NPC,beasts:FARM_BEASTS,base:'#b39a62'},istana:{N:26,ROOMS,OBJ,wall,NPC,beasts:[beast('cat',21,14),beast('cheetah',6,13),beast('fennec',15,20),beast('falcon',5,11)],base:'#c2a477'},
  kota:{N:28,ROOMS:CITY_ROOMS,OBJ:CITY_OBJ,wall:new Set(),NPC:CITY_NPC,beasts:CITY_BEASTS,base:'#cdaa72'}};
 let beasts=MAPS.istana.beasts,base='#c2a477';
 function mk([name,role,look,at,say]){return{name,role,look,at,say,x:at[0][0],y:at[0][1],px:at[0][0],py:at[0][1],p:[],flip:0,back:0,bub:'',bt:0,w:Math.random()*3}}
@@ -205,7 +205,7 @@ let S=fresh();try{S={...S,...JSON.parse(localStorage.getItem(KEY))}}catch(e){}
 const LINK={deben:'Emas',gandum:'Gandum',rakyat:'Rakyat',tentara:'Tentara',restu:'Dewa',wibawa:'Istana'},own={};
 for(const[k,stat]of Object.entries(LINK)){own[k]=S[k];Object.defineProperty(S,k,{enumerable:true,
  get(){const st=window.GP.load();return st?st.v[stat]:own[k]},
- set(v){v=Math.max(0,Math.min(100,v));const st=window.GP.load();if(!st){own[k]=v;return}st.v[stat]=v;try{localStorage.setItem('greatpharaoh-v1',JSON.stringify(st))}catch(e){}}})}
+ set(v){v=Math.max(0,Math.min(100,v));const st=window.GP.load();if(!st){own[k]=v;return}st.v[stat]=v;try{localStorage.setItem('greatpharaoh-v2',JSON.stringify(st))}catch(e){}}})}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const me={x:S.x,y:S.y,px:S.x,py:S.y,p:[],flip:0,back:0};
 const AGENDA=[['bangun','Bangun pagi (ranjang)'],['mandi','Mandi (pemandian)'],['busana','Berpakaian (peti)'],['makan','Santap bersama (aula)'],['sidang','Sidang (singgasana)'],['teratai','Ke taman teratai'],['keluarga','Bicara dengan keluarga'],['balkon','Memandang Nil (balkon)'],['kota','Tinjau pasar kota']];
@@ -383,10 +383,14 @@ const DRAW={
  flower(x,y){box(x+.1,y+.1,.8,.8,3,'#5f7d3a','#4a6230','#556f35');for(let i=0;i<6;i++){const[a,b]=iso(x+.25+(i%3)*.25,y+.3+(i>2)*.35);R(a,b-9,1,6,'#3f7a3a');R(a-1,b-11,3,3,['#f25f5c','#ffd166','#8fb8ff'][i%3])}},
  statue(x,y){box(x+.1,y+.1,.8,.8,9,'#b8ab8a','#857a5f','#9d916f');box(x+.3,y+.3,.4,.4,22,'#4a4f5a','#2e323a','#3c404a',9);const[a,b]=iso(x+.5,y+.5);R(a-4,b-40,8,8,'#3c404a');R(a-4,b-44,2,5,'#3c404a');R(a+2,b-44,2,5,'#3c404a');R(a-4,b-30,8,2,GOLD)}
 };
+const PERABOT={throne:['o_throne',.75],bed:['o_bed',.7],chariot:['o_chariot',.7],pillar:['o_pillar',.75],curtain:['o_curtain',.6],table:['o_table',.6],lamp:['o_brazier',.5],jar:['o_jar',.45],chest:['o_chest',.6],offer:['o_altar',.7],harp:['o_harp',.6],sarcophagus:['o_sarcophagus',.7],fan:['o_fan',.45]};
+for(const[type,[n,drop]]of Object.entries(PERABOT)){const lama=DRAW[type];DRAW[type]=(x,y,o)=>{const w=o&&o[3]||1,h=o&&o[4]||1,[a,b]=iso(x+w/2,y+h/2);
+ if(!stamp(n,a,b+(w+h)*TH/4*drop))return lama&&lama(x,y,o);
+ if(type==='lamp'){const f=Math.sin(t*9+x);oval(a,b-24,5+f,6+f,'#ff9a2e44')}}}
 function wheel(a,b){g.strokeStyle='#5a3410';g.lineWidth=2;g.beginPath();g.ellipse(a,b,7,8,0,0,7);g.stroke();for(let i=0;i<4;i++){const u=i*.8+(me.ride&&me.p.length?t*10:0);g.beginPath();g.moveTo(a-Math.cos(u)*7,b-Math.sin(u)*8);g.lineTo(a+Math.cos(u)*7,b+Math.sin(u)*8);g.stroke()}}
 const arrows=[],prints=[];let negeri=null;
 function ride(moving){const[x,y]=iso(me.px+.5,me.py+.5),d=me.flip?-1:1;g.save();g.translate(Math.round(x+d*24),Math.round(y));
- animalBody('horse',d,moving);g.restore();figure(me,x,y-8,false,1);R(x-11,y-15,22,11,GOLD);R(x-11,y-15,22,2,'#b23a34');wheel(x,y-6);R(x+d*10,y-12,d*10,1,'#6b431d')}
+ g.restore();stamp('h_horse_'+(moving?1+Math.floor(t*10)%4:0),x+d*26,y+2,d<0);figure(me,x,y-10,false,1);if(!stamp('o_chariot',x,y+5,d<0)){wheel(x,y-6)}R(x+d*14,y-10,d*12,1,'#6b431d')}
 /* sprite pixel dari chibi: Paroh dan selir punya pose jalan, lainnya satu pose */
 const POSED={Nefret:'nefret',Satiah:'satiah',Ilyra:'ilyra',Tiye:'tiye',Neferu:'neferu',Sitre:'sitre',Selene:'selene',Kiya:'kiya',Iset:'iset',Amani:'amani',Lian:'lian'};
 const ART=[[/Khaem/,'khaem'],[/Meryt$/,'meryt'],[/Wazir/,'ptahmose'],[/Jenderal/,'horemkar'],[/Pemanah/,'pemanah'],[/Prajurit/,'prajurit'],[/Pengawal|Penjaga/,'pengawal'],[/Wanita|Dayang|Penenun|Petani Mery/,'dayang'],[/Imam|Pendeta/,'hapu'],[/Pelayan|Roti/,'pelayan'],[/Juru Masak|Pemusik|Pedagang|Ibu Rumah/,'jamuan'],[/Kebun|Gembala/,'pembawaair'],[/Rempah/,'bendahara'],[/Tembikar|Emas/,'pemahat'],[/Nelayan|Petani Ta|Petani Kha/,'pekerja'],[/Pengawas/,'mandor'],[/Petani/,'petani'],[/Tut/,'khaem'],[/Nani/,'meryt']];
@@ -407,14 +411,19 @@ function actor(a,look,moving){
  const h=figure(a,x+drill,y,moving,/Tut|Nani/.test(a.name||'')?.85:1);
  if(look.crownQ&&h){const u=y-h-3;R(x-4,u,9,3,'#ffd34d');R(x-4,u-2,2,2,'#ffd34d');R(x,u-3,2,3,'#ffd34d');R(x+3,u-2,2,2,'#ffd34d')}
 }
-function animalBody(kind,d,moving){const step=moving?Math.floor(t*10)%2:0;g.scale(d,1);oval(0,0,11,3,'#0004');R(-9,-9,2,9-step*2,INK);R(-4,-9,2,7+step*2,INK);R(4,-9,2,9-step*2,INK);R(8,-9,2,7+step*2,INK);R(-10,-18,20,10,'#7a4a2a');R(6,-27,6,11,'#7a4a2a');R(9,-28,8,6,'#7a4a2a');R(10,-31,2,4,'#7a4a2a');R(14,-26,1,1,INK);R(5,-27,2,11,INK);R(-13,-17,3,10,INK)}
+const SPR={};function spr(n){if(!SPR[n]){SPR[n]=new Image();SPR[n].src=img(n)}return SPR[n]}
+/* gambar sprite dengan alas di (x,y); kanvas 2x, jadi 1 piksel sprite = setengah satuan */
+function stamp(n,x,y,flip,part){const im=spr(n);if(!im.complete||!im.width)return false;const w=im.width/2,h=im.height/2,k=part||1;
+ g.save();g.translate(Math.round(x*2)/2,Math.round(y*2)/2);g.scale(flip?-1:1,1);g.drawImage(im,0,0,im.width,im.height*k,-w/2,-h*k,w,h*k);g.restore();return true}
 function animal(a){
- const[x,y]=iso(a.px+.5,a.py+.5),step=a.p.length?Math.floor(t*8)%2:0;g.save();g.translate(Math.round(x),Math.round(y));g.scale(a.flip?-1:1,1);
- if(a.kind==='horse'){animalBody('horse',1,a.p.length>0);g.restore();return}
- const k=a.kind==='cow'?'donkey':a.kind,cow=a.kind==='cow',body=cow?'#8a5232':k==='donkey'?'#8d8478':k==='goat'?'#e6ddcb':'#c98a3a',w=k==='donkey'?18:k==='goat'?13:9,h=k==='donkey'?9:k==='goat'?7:5,leg=k==='donkey'?8:k==='goat'?6:4;
- oval(0,0,w*.6,3,'#0004');R(-w/2,-leg,2,leg-step,INK);R(w/2-2,-leg,2,leg-1+step,INK);R(-w/2,-leg-h,w,h,body);R(w/2-3,-leg-h-h*.7,5,h,body);R(w/2,-leg-h-h*.7-3,2,3,body);R(w/2,-leg-h-h*.4,1,1,INK);R(-w/2-2,-leg-h,2,k==='cat'?-5:4,body);
- if(cow){R(-5,-leg-h,6,4,'#f4ecd8');R(w/2-4,-leg-h-h*.7-4,8,2,'#f4ecd8')}else if(k==='donkey'){R(-6,-leg-h-5,9,5,'#c9a05a')}g.restore();
+ const[x,y]=iso(a.px+.5,a.py+.5),moving=a.p.length>0,f=moving?1+Math.floor(t*(a.kind==='cat'||a.kind==='fennec'?10:7))%4:0;
+ oval(x,y+1,{cow:15,horse:15,donkey:13,cheetah:12,goat:9,ibis:5,falcon:5}[a.kind]||8,3,'#2a12284d');
+ stamp('h_'+a.kind+'_'+f,x,y+2-(moving?0:Math.max(0,Math.sin(t*2+a.w))*.4),a.flip);
 }
+/* buaya dan kuda nil berendam di Nil */
+const SWIM={ladang:[['croc',7,2,0],['hippo',21,1.6,2],['croc',26,2.6,4]],kota:[['hippo',4,1.4,1],['croc',22,1.8,3]]};
+function swimmer([kind,sx,sy,ph]){const u=Math.sin(t*.18+ph),[x,y]=iso(sx+u*2.5,sy),dir=Math.cos(t*.18+ph)<0;
+ oval(x,y,kind==='hippo'?20:26,6,'#ffffff22');stamp('h_'+kind+'_'+(1+Math.floor(t*3+ph)%4),x,y+1,dir,kind==='hippo'?.68:.78);R(x-16,y+1,32,1,'#bdeef5')}
 function wander(a,dt,cx,cy,r,speed){
  a.w-=dt;if(!a.p.length&&a.w<0){a.w=1.5+Math.random()*4;const tx=cx+Math.round((Math.random()-.5)*r*2),ty=cy+Math.round((Math.random()-.5)*r*2);if(free(tx,ty))a.p=path(a.x,a.y,tx,ty)}
  return walk(a,dt,speed);
@@ -446,7 +455,7 @@ function update(dt){
   }else if(!n.moving&&n.bt<-20&&Math.random()<dt*.05){n.bt=2;n.bub={cook:'*memasak*',musician:'♪ ♫',gardener:'*menyiram*',guard:'*berjaga*',soldier:'Hiyah!',family:'...'}[n.role]||'*bekerja*'}
  }
  if(moving&&!me.ride){const r=roomAt(me.x,me.y);if((!r||/Latihan|Panah|Kereta|Pasar|Jalan/.test(r[0]))&&(!prints.length||t-prints[prints.length-1][2]>.16))prints.push([me.px+.5+(prints.length%2?.12:-.12),me.py+.5,t])}
- beasts.forEach(a=>wander(a,dt,a.x,a.y,3,a.kind==='cat'?2.5:1.2));
+ beasts.forEach(a=>wander(a,dt,a.x,a.y,a.kind==='cheetah'?5:3,{cat:2.5,fennec:2.8,cheetah:1.8,falcon:.7}[a.kind]||1.2));
  camx=Math.round(((me.px-me.py)*TW/2-W/2)*2)/2;camy=Math.round(((me.px+me.py)*TH/2-H/2-10)*2)/2;
  // apa yang bisa dilakukan di sini
  near=null;let best=1.9;
@@ -476,6 +485,7 @@ function render(moving){
  wall.forEach(k=>{const[x,y]=k.split(',').map(Number);if(!onScreen(x,y))return;list.push([x+y,()=>{
   // dinding di depan Paroh dibuat rendah agar tidak menutupi
   const wd=hung(x,y),low=!wd&&x+y>me.px+me.py&&Math.abs((x-y)-(me.px-me.py))<5,h=low?7:26;seni.wall(x,y,h);if(wd)hang(wd,x,y)}])});
+ (SWIM[S.map]||[]).forEach(w=>list.push([w[1]+w[2],()=>swimmer(w)]));
  beasts.forEach(a=>{if(onScreen(Math.round(a.px),Math.round(a.py)))list.push([a.px+a.py+.05,()=>animal(a)])});
  NPC.forEach(n=>{if(onScreen(Math.round(n.px),Math.round(n.py)))list.push([n.px+n.py+.1,()=>actor(n,n.look,n.moving)])});
  list.push([me.px+me.py+.15,()=>me.ride?ride(moving):actor(me,OUTFITS[S.outfit][1],moving)]);
